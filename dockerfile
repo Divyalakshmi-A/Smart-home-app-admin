@@ -5,16 +5,16 @@ ENV NODE_ENV=${NODE_ENV:-DEV}
 WORKDIR /app
 
 RUN mkdir -p -m 0755 /app/server
-RUN mkdir -p -m 0755 /app/Smart-Home-Admin-Web-App
+RUN mkdir -p -m 0755 /app/client
 
 COPY ./server /app/server
-COPY ./Smart-Home-Admin-Web-App /app/Smart-Home-Admin-Web-App
+COPY ./client /app/client
 
 RUN npm config set strict-ssl false
 
-RUN cd /app/Smart-Home-Admin-Web-App && npm ci --without-ssl --insecure
+RUN cd /app/client && npm ci --without-ssl --insecure
 RUN cd /app/server && npm ci --without-ssl --insecure
-RUN cd /app/Smart-Home-Admin-Web-App && npm run build
+RUN cd /app/client && npm run build
 
 EXPOSE 3001
 
