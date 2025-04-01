@@ -11,7 +11,9 @@
   },
   "dependencies": {
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "react-pdf": "^9.2.1",
+    "eslint-config-kaaviansys": "https://github.com/Kaavian-Systems-Pvt-Ltd/eslint-config-kaaviansys.git"
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",
