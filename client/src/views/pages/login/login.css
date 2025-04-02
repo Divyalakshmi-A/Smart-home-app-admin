@@ -1,0 +1,125 @@
+.loginMainContainer {
+  height: 60dvh;
+  width: 30dvw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  gap: 10px;
+}
+
+/*Login Image*/
+.loginImage {
+  width: 4dvw;
+  height: 4dvw;
+}
+
+/*Title*/
+.loginTitle {
+  font-weight: 400;
+}
+
+/*Email Address Text Field*/
+.loginEmailTextField {
+  width: 20dvw;
+  height: 40px;
+  background-color: #f1f1f1;
+  border: none;
+  border-radius: 5px;
+  padding-left: 10px;
+}
+.loginEmailTextField::placeholder {
+  color: #d1d1d1;
+}
+.emailErrorTextDiv {
+  width: 20dvw;
+  display: flex;
+  align-items: start;
+  justify-content: start;
+}
+.emailErrorText {
+  color: red;
+}
+
+/*Password TextField*/
+.loginPasswordDiv {
+  width: 21dvw;
+  height: 40px;
+  background-color: #f1f1f1;
+  border: none;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.loginPasswordDiv-border-active {
+  width: 21dvw;
+  height: 40px;
+  background-color: #f1f1f1;
+  border: none;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  border: black solid 2px;
+}
+.loginPasswordTextField {
+  width: 75%;
+  padding-left: 10px;
+  padding-right: 10px;
+  background-color: #f1f1f1;
+  border: none;
+  outline: none;
+}
+.loginPasswordTextField::placeholder {
+  color: #d1d1d1;
+}
+.loginPasswordTextField:focus {
+  border: none;
+  outline: none;
+}
+.loginPassEyeCloseIcon {
+  width: 25%;
+  height: 20px;
+  color: grey;
+}
+.loginPassEyeOpenIcon {
+  width: 25%;
+  height: 20px;
+  color: grey;
+}
+.passwordErrorTextDiv {
+  width: 20dvw;
+  display: flex;
+  align-items: start;
+  justify-content: start;
+}
+.passwordErrorText {
+  color: red;
+}
+
+/*Login button*/
+.loginButton {
+  width: 10dvw;
+  height: 5dvh;
+  background-color: black;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-size: medium;
+}
+.loginButton:hover {
+  cursor: pointer;
+}
+
+/*Forget password*/
+.forgetPasswordDiv {
+  width: 20dvw;
+}
+.forgetPassword {
+  display: flex;
+  align-items: start;
+  font-size: small;
+}
