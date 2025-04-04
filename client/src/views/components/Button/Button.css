@@ -1,0 +1,41 @@
+.button-component-main-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button-component {
+  border: none;
+  cursor: pointer;
+  padding: 5px 0px 5px 0px;
+  border-radius: 5px;
+  height: 40px;
+}
+
+.button-component.Default {width: 100%}
+.button-component.Small {width: 30%}
+.button-component.Medium {width: 50%}
+.button-component.Large {width: 70%}
+
+.button-component.enabled {
+  background-color: black;
+  color: white;
+  cursor: pointer;
+}
+
+.button-component.disabled {
+  background-color: #f1f1f1;
+  color: #d1d1d1;
+  cursor: not-allowed;
+}
+
+.button-component.filled {
+  background-color: black;
+  color: white;
+}
+
+.button-component.outlined {
+  background-color: #f1f1f1;
+  color: black;
+  border: 1px solid black;
+}

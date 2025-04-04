@@ -5,6 +5,7 @@ import Home from './views/pages/home/home.jsx';
 import './App.css';
 
 const App = () => {
+  
   return (
     <div className='App'>
       <BrowserRouter>
