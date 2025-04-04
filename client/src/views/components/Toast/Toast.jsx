@@ -7,8 +7,8 @@ import {toast} from 'react-toastify';
  * - Warning
  * - Info
  * 
- * @param {String} message 
- * @param {String} type 
+ * @param {String} message - The message to be displayed in the toast notification
+ * @param {String} type - The type of toast notification (Success, Error, Warning, Info)
  */
 const Toast = (message, type) => {
 

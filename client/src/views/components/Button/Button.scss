@@ -1,3 +1,5 @@
+@use '@/views/components/Theme/variables' as *;
+
 .button-component-main-container {
   display: flex;
   align-items: center;
@@ -18,8 +20,8 @@
 .button-component.Large {width: 70%}
 
 .button-component.enabled {
-  background-color: black;
-  color: white;
+  background-color: $secondaryColor;
+  color: $primaryColor;
   cursor: pointer;
 }
 
@@ -30,12 +32,12 @@
 }
 
 .button-component.filled {
-  background-color: black;
-  color: white;
+  background-color: $secondaryColor;
+  color: $primaryColor;
 }
 
 .button-component.outlined {
   background-color: #f1f1f1;
-  color: black;
+  color: $secondaryColor;
   border: 1px solid black;
 }

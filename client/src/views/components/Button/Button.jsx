@@ -1,5 +1,6 @@
-import './Button.css';
 import PropTypes from 'prop-types';
+
+import './Button.scss';
 
 /**
  * Button component with :-
@@ -7,16 +8,16 @@ import PropTypes from 'prop-types';
  * - Filled and Outlined button
  * - Enabled and Disabled button
  * 
- * @param {Object} props 
- * @param {String} size
- * @param {String} label
- * @param {String} width
- * @param {String} height
- * @param {String} fontSize
- * @param {Function} onClick
- * @param {Boolean} isEnabled
- * @param {Boolean} isFilledButton
- * @returns 
+ * @param {Object} props - Props passed to the component
+ * @param {String} size - Eg : Small, Medium, Large and Default
+ * @param {String} label - Eg : Email Id, Password, Submit, Cancel etc.
+ * @param {String} width - Eg : 100px, 200px, 300px etc.
+ * @param {String} height - Eg : 100px, 200px, 300px etc.
+ * @param {String} fontSize - Eg : 12px, 14px, 16px etc.
+ * @param {Function} onClick - Function to be called on button click
+ * @param {Boolean} isEnabled - Enabled and Disabled
+ * @param {Boolean} isFilledButton - Filled and Outlined
+ * @returns {Comment} - Button
  */
 const Button = (props) => {
 
@@ -29,7 +30,8 @@ const Button = (props) => {
         className={`button-component ${props.size} ${props.isEnabled ? 'enabled' : 'disabled'} ${props.isFilledButton ? 'filled' : 'outlined'}`}
         onClick={props.isEnabled ? props.onClick : undefined}
         disabled={!props.isEnabled}
-      >{props.label}</button>
+      >{props.label}
+      </button>
     </div>
   );
 };

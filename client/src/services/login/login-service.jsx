@@ -1,6 +1,13 @@
 import axios from 'axios';
 import Toast from '../../views/components/Toast/Toast';
 
+/**
+ * Api service to handle login functionality
+ * 
+ * @param {String} emailId 
+ * @param {String} password 
+ * @param {Function} navigate 
+ */
 const loginService = async (emailId, password, navigate) => {
 
   // Both email and password value are required
@@ -16,16 +23,21 @@ const loginService = async (emailId, password, navigate) => {
     };
     
     try {
-      const backendUrl = import.meta.env.VITE_BACKEND_ENDPOINT;
+      const handymanSrvURL = import.meta.env.VITE_HANDYMAN_SRV_URL;
   
       // Making API request
-      await axios.post (
-        `${backendUrl}/admin/login`,
+      axios.post (
+        `${handymanSrvURL}/admin/login`,
         body,
         header
       ).then ((value) => {
         Toast (value.data.message, 'Success');
+
+        // Storing token in local storage
         localStorage.setItem ('token', value.data.token);
+
+        // Creating a time delay of 2.5 seconds before navigating to home page
+        // This is to give time to the user to read the success message from toast
         setInterval (() => {
           navigate ('/home');
         }, 2500);

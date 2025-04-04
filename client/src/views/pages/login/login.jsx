@@ -5,11 +5,12 @@ import {ToastContainer} from 'react-toastify';
 
 import loginService from '../../../services/login/login-service';
 
-import loginImage from '../../../assets/logos/SumatoConnectLightThemeLogo.png';
 import Button from '../../components/Button/Button';
 import InputField from '../../components/InputField/InputField';
 
-import './login.css';
+import loginImage from '../../../assets/logos/SumatoConnectLightThemeLogo.png';
+
+import './login.scss';
 
 const LoginPage = () => {
 

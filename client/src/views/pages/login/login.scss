@@ -1,3 +1,5 @@
+@use '@/views/components/Theme/variables' as *;
+
 .loginMainContainer {
   height: 60dvh;
   width: 30dvw;
@@ -16,7 +18,7 @@
 
 /*Title*/
 .loginTitle {
-  font-weight: 400;
+  font-weight: $fontWeightNormal;
 }
 
 /*Login button*/
@@ -31,7 +33,7 @@
 .forgetPassword {
   display: flex;
   align-items: start;
-  font-size: small;
+  font-size: $smallFontSize;
 }
 
 @media screen and (min-width: 1025px) and (max-width: 1440px) {

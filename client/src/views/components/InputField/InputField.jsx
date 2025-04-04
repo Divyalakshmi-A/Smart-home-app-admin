@@ -1,7 +1,9 @@
-import PropTypes from 'prop-types';
-import './InputField.css';
-import {FaEye, FaEyeSlash} from 'react-icons/fa';
 import {useState} from 'react';
+
+import PropTypes from 'prop-types';
+import {FaEye, FaEyeSlash} from 'react-icons/fa';
+
+import './InputField.scss';
 
 /**
  * Input Field component with :-
@@ -11,16 +13,16 @@ import {useState} from 'react';
  * - Error message for invalid input value
  * - Focus and Blur effect for the input field
  * 
- * @param {Object} props
- * @param {String} placeholder
- * @param {String} type
- * @param {String} width
- * @param {String} min
- * @param {String} max
- * @param {Boolean} isRequired
- * @param {Boolean} isEnabled
- * @param {RegExp} regex
- * @returns {Component}
+ * @param {Object} props - Props passed to the component
+ * @param {String} placeholder - Eg: 'Enter your name'
+ * @param {String} type - Eg: 'text', 'password', 'description'
+ * @param {String} width - Eg: '100px', '200px', '300px' etc.
+ * @param {String} min - Eg: '1', '2', '3' etc.
+ * @param {String} max - Eg: '1', '2', '3' etc.
+ * @param {Boolean} isRequired - Eg: true, false
+ * @param {Boolean} isEnabled - Eg: true, false
+ * @param {RegExp} regex - Regex for the value entered in the input field
+ * @returns {Component} - InputField
  */
 const InputField = (props) => {
 
