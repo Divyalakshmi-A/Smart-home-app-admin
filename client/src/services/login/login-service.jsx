@@ -1,4 +1,5 @@
 import axios from 'axios';
+
 import Toast from '../../views/components/Toast/Toast';
 
 /**
@@ -15,7 +16,7 @@ const loginService = async (emailId, password, navigate) => {
     Toast ('Email ID and Password are required', 'Warning');
     return;
   }
-  
+
   // Setting up body and header Object
   const body = {
     'email_Id':emailId,
@@ -26,6 +27,8 @@ const loginService = async (emailId, password, navigate) => {
   };
   
   try {
+
+    // Accessing URL from env file
     const handymanSrvURL = import.meta.env.VITE_HANDYMAN_SRV_URL;
 
     // Making API request
