@@ -7,11 +7,18 @@ import loginService from '../../../services/login/login-service';
 
 import Button from '../../components/Button/Button';
 import InputField from '../../components/InputField/InputField';
+import Regex from '../../../utilities/Regex';
 
 import loginImage from '../../../assets/logos/SumatoConnectLightThemeLogo.png';
 
 import './login.scss';
 
+/**
+ * Login page for admin users.
+ * Renders a form that allows administrators to log into the application.
+ * 
+ * @returns {JSX.Element} of rendered login page component
+ */
 const LoginPage = () => {
 
   const [emailId, setEmailId] = useState ('');
@@ -31,7 +38,8 @@ const LoginPage = () => {
       <h1 className='loginTitle'>Sign in</h1>
       <InputField
         placeholder='email id'
-        regex={/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/}
+        regex={Regex.emailId.pattern}
+        errMsg={Regex.emailId.message}
         type='text'
         isRequired={true}
         width='300px'
@@ -39,7 +47,8 @@ const LoginPage = () => {
       />
       <InputField 
         placeholder='password'
-        regex={/^\S{8,16}$/}
+        regex={Regex.password.pattern}
+        errMsg={Regex.password.message}
         type='password'
         isRequired={true}
         width='300px'

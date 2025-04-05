@@ -15,71 +15,71 @@ const Toast = (message, type) => {
   // Using Switch case to handle the different types of toast notifications
   // and their respective styles
   switch (type) {
-  case 'Success':
-    toast.success (message, {
-      'position':'top-right',
-      'autoClose':2000,
-      'hideProgressBar':false,
-      'icon':true,
-      'style':{
-        'color':'black',
-        'fontSize':'13px',
-        'borderRadius':'5px'
-      }
-    });
-    break;
-  case 'Error':
-    toast.error (message, {
-      'position':'top-right',
-      'autoClose':2000,
-      'hideProgressBar':false,
-      'icon':true,
-      'style':{
-        'color':'black',
-        'fontSize':'13px',
-        'borderRadius':'5px'
-      }
-    });
-    break;
-  case 'Warning':
-    toast.warning (message, {
-      'position':'top-right',
-      'autoClose':2000,
-      'hideProgressBar':false,
-      'icon':true,
-      'style':{
-        'color':'black',
-        'fontSize':'13px',
-        'borderRadius':'5px'
-      }
-    });
-    break;
-  case 'Info':
-    toast.info (message, {
-      'position':'top-right',
-      'autoClose':2000,
-      'hideProgressBar':false,
-      'icon':true,
-      'style':{
-        'color':'black',
-        'fontSize':'13px',
-        'borderRadius':'5px'
-      }
-    });
-    break;
-  default:
-    toast.info (message, {
-      'position':'top-right',
-      'autoClose':2000,
-      'hideProgressBar':false,
-      'icon':true,
-      'style':{
-        'color':'black',
-        'fontSize':'13px',
-        'borderRadius':'5px'
-      }
-    });
-    break;
+    case 'Success':
+      toast.success (message, {
+        'position':'top-right',
+        'autoClose':2000,
+        'hideProgressBar':false,
+        'icon':true,
+        'style':{
+          'color':'black',
+          'fontSize':'13px',
+          'borderRadius':'5px'
+        }
+      });
+      break;
+    case 'Error':
+      toast.error (message, {
+        'position':'top-right',
+        'autoClose':2000,
+        'hideProgressBar':false,
+        'icon':true,
+        'style':{
+          'color':'black',
+          'fontSize':'13px',
+          'borderRadius':'5px'
+        }
+      });
+      break;
+    case 'Warning':
+      toast.warning (message, {
+        'position':'top-right',
+        'autoClose':2000,
+        'hideProgressBar':false,
+        'icon':true,
+        'style':{
+          'color':'black',
+          'fontSize':'13px',
+          'borderRadius':'5px'
+        }
+      });
+      break;
+    case 'Info':
+      toast.info (message, {
+        'position':'top-right',
+        'autoClose':2000,
+        'hideProgressBar':false,
+        'icon':true,
+        'style':{
+          'color':'black',
+          'fontSize':'13px',
+          'borderRadius':'5px'
+        }
+      });
+      break;
+    default:
+      toast.info (message, {
+        'position':'top-right',
+        'autoClose':2000,
+        'hideProgressBar':false,
+        'icon':true,
+        'style':{
+          'color':'black',
+          'fontSize':'13px',
+          'borderRadius':'5px'
+        }
+      });
+      break;
   }
 
 };

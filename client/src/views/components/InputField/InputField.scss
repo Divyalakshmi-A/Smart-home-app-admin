@@ -1,3 +1,5 @@
+@use '@/views/components/Theme/variables' as *;
+
 .inputFieldDiv {
   border: none;
   display: flex;
@@ -41,7 +43,7 @@
 
 .inputFieldError {
   color: red;
-  font-size: 12;
+  font-size: $smallFontSize;
 }
 
 .passwordIcon {

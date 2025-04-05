@@ -22,6 +22,7 @@ import './InputField.scss';
  * @param {Boolean} isRequired - Eg: true, false
  * @param {Boolean} isEnabled - Eg: true, false
  * @param {RegExp} regex - Regex for the value entered in the input field
+ * @param {String} errMsg - Regex error message
  * @returns {Component} - InputField
  */
 const InputField = (props) => {
@@ -45,13 +46,14 @@ const InputField = (props) => {
     const data = e.target.value;
     setValue (data);
 
-    if(data !== '') {
-      if(!valueRegexCheck (data)) {
-        setDisplayError (true);
-      } else {
-        setDisplayError (false);
-      }
-    }else {
+    if(!data) {
+      setDisplayError (false);
+      return; 
+    }
+    
+    if(!valueRegexCheck (data)) {
+      setDisplayError (true);
+    } else {
       setDisplayError (false);
     }
     props.getData (data);
@@ -87,7 +89,7 @@ const InputField = (props) => {
       </div>
       {
         displayError 
-          ? <text className='inputFieldError'>Invalid value</text>
+          ? <text className='inputFieldError'>{props?.errMsg ? props?.errMsg : 'Invalid value'}</text>
           : null
       }
     </div>
@@ -103,7 +105,8 @@ InputField.propTypes = {
   'width':PropTypes.string,
   'min':PropTypes.string,
   'max':PropTypes.string,
-  'getData':PropTypes.func
+  'getData':PropTypes.func,
+  'errMsg':PropTypes.string
 };
 
 export default InputField;

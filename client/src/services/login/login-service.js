@@ -45,7 +45,7 @@ const loginService = async (emailId, password, navigate) => {
       // Creating a time delay of 2.5 seconds before navigating to home page
       // This is to give time to the user to read the success message from toast
       setInterval (() => {
-        navigate ('/home');
+        navigate ('/');
       }, 2500);
     }).catch ((err) => {
       Toast (err.response.data.error, 'Error');
