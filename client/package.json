@@ -11,9 +11,10 @@
     "serve": "vite preview"
   },
   "dependencies": {
+    "eslint-config-kaaviansys": "https://github.com/Kaavian-Systems-Pvt-Ltd/eslint-config-kaaviansys.git",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "eslint-config-kaaviansys": "https://github.com/Kaavian-Systems-Pvt-Ltd/eslint-config-kaaviansys.git"
+    "react-router-dom": "^7.5.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",
