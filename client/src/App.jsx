@@ -2,6 +2,7 @@ import {BrowserRouter, Routes, Route, Navigate, Outlet} from 'react-router-dom';
 
 import Login from './views/pages/login/login.jsx';
 import Home from './views/pages/home/home.jsx';
+
 import './App.css';
 
 const App = () => {
