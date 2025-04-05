@@ -1,4 +1,4 @@
-const Regex = {
+const regex = {
   'emailId':{
     'pattern':/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
     'message':'Please enter valid email id'
@@ -9,4 +9,4 @@ const Regex = {
   }
 };
 
-export default Regex;
+export default regex;

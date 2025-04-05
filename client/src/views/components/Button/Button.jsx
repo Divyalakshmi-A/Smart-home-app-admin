@@ -17,7 +17,7 @@ import './Button.scss';
  * @param {Function} onClick - Function to be called on button click
  * @param {Boolean} isEnabled - Enabled and Disabled
  * @param {Boolean} isFilledButton - Filled and Outlined
- * @returns {Comment} - Button
+ * @returns {Component} - Button
  */
 const Button = (props) => {
 

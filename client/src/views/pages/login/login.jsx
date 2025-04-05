@@ -7,7 +7,7 @@ import loginService from '../../../services/login/login-service';
 
 import Button from '../../components/Button/Button';
 import InputField from '../../components/InputField/InputField';
-import Regex from '../../../utilities/Regex';
+import regex from '../../../utilities/regex';
 
 import loginImage from '../../../assets/logos/SumatoConnectLightThemeLogo.png';
 
@@ -38,8 +38,8 @@ const LoginPage = () => {
       <h1 className='loginTitle'>Sign in</h1>
       <InputField
         placeholder='email id'
-        regex={Regex.emailId.pattern}
-        errMsg={Regex.emailId.message}
+        regex={regex.emailId.pattern}
+        errMsg={regex.emailId.message}
         type='text'
         isRequired={true}
         width='300px'
@@ -47,8 +47,8 @@ const LoginPage = () => {
       />
       <InputField 
         placeholder='password'
-        regex={Regex.password.pattern}
-        errMsg={Regex.password.message}
+        regex={regex.password.pattern}
+        errMsg={regex.password.message}
         type='password'
         isRequired={true}
         width='300px'
