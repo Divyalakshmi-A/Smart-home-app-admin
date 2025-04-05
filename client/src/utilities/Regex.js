@@ -8,5 +8,5 @@ const regex = {
     'message':'Please enter valid password'
   }
 };
-
+  
 export default regex;
