@@ -7,7 +7,7 @@ import loginService from '../../../services/login/login-service';
 
 import Button from '../../components/Button/Button';
 import InputField from '../../components/InputField/InputField';
-import regex from '../../../utilities/regex.js';
+import regex from '../../../utilities/regex';
 
 import loginImage from '../../../assets/logos/SumatoConnectLightThemeLogo.png';
 
