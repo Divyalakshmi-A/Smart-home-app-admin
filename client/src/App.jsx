@@ -1,4 +1,4 @@
-import {BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
+import {BrowserRouter, Routes, Route, Navigate, Outlet} from 'react-router-dom';
 
 import Login from './views/pages/login/login.jsx';
 import Home from './views/pages/home/home.jsx';
@@ -6,9 +6,9 @@ import './App.css';
 
 const App = () => {
 
-  const SessionRoute = ({children}) => {
+  const SessionRoute = () => {
     const token = localStorage.getItem ('token');
-    return token ? children : <Navigate to='/login' replace />;
+    return token ? <Outlet /> : <Navigate to='/login' replace />;
   };
   
   return (
