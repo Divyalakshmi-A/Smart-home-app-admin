@@ -1,0 +1,149 @@
+@use '@/views/components/Theme/variables' as *;
+
+.loginMainContainer {
+  height: 60dvh;
+  width: 30dvw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  gap: 10px;
+}
+
+/*Login Image*/
+.loginImage {
+  width: 5dvw;
+  height: 5dvw;
+}
+
+/*Title*/
+.loginTitle {
+  font-weight: $fontWeightNormal;
+}
+
+/*Login button*/
+.loginButtonDiv {
+  width: 20dvw;
+}
+
+/*Forget password*/
+.forgetPasswordDiv {
+  width: 300px;
+}
+.forgetPassword {
+  display: flex;
+  align-items: start;
+  font-size: $smallFontSize;
+}
+
+@media screen and (min-width: 1025px) and (max-width: 1440px) {
+  .loginMainContainer {
+    height: 60dvh;
+    width: 50dvw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    gap: 10px;
+  }
+  
+  /*Login Image*/
+  .loginImage {
+    width: 6dvw;
+    height: 6dvw;
+  }
+
+  /*Login button*/
+  .loginButtonDiv {
+    width: 25dvw;
+  }
+
+  /*Forget password*/
+  .forgetPasswordDiv {
+    width: 300px;
+  }
+}
+
+@media screen and (min-width: 901px) and (max-width: 1024px) {
+  .loginMainContainer {
+    height: 60dvh;
+    width: 60dvw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    gap: 10px;
+  }
+  
+  /*Login Image*/
+  .loginImage {
+    width: 7dvw;
+    height: 7dvw;
+  }
+
+  /*Login button*/
+  .loginButtonDiv {
+    width: 35dvw;
+  }
+
+  /*Forget password*/
+  .forgetPasswordDiv {
+    width: 300px;
+  }
+}
+
+@media screen and (min-width: 481px) and (max-width: 900px) {
+  .loginMainContainer {
+    height: 60dvh;
+    width: 70dvw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    gap: 10px;
+  }
+  
+  /*Login Image*/
+  .loginImage {
+    width: 8dvw;
+    height: 8dvw;
+  }
+
+  /*Login button*/
+  .loginButtonDiv {
+    width: 40dvw;
+  }
+
+  /*Forget password*/
+  .forgetPasswordDiv {
+    width: 300px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .loginMainContainer {
+    height: 70dvh;
+    width: 70dvw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    gap: 10px;
+  }
+
+  /*Login Image*/
+  .loginImage {
+    width: 10dvh;
+    height: 10dvh;
+  }
+
+  /*Login button*/
+  .loginButtonDiv {
+    width: 60dvw;
+  }
+
+  /*Forget password*/
+  .forgetPasswordDiv {
+    width: 300px;
+  }
+}

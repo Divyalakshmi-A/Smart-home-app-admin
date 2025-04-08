@@ -1,9 +1,28 @@
+import {BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
+
+import Login from './views/pages/login/login.jsx';
+import Home from './views/pages/home/home.jsx';
+
 import './App.css';
 
 const App = () => {
+
+  const SessionRoute = ({children}) => {
+    const token = localStorage.getItem ('token');
+    return token ? children : <Navigate to='/login' replace />;
+  };
+  
   return (
     <div className='App'>
-      <h1>Hello World</h1>
+      <BrowserRouter>
+        <Routes>
+
+          <Route path='/' element={<SessionRoute><Home /></SessionRoute>} />
+
+          <Route path='/login' element={<Login/>} />
+
+        </Routes>
+      </BrowserRouter>
     </div>
   );
 };
