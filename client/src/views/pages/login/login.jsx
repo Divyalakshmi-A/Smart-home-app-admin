@@ -37,7 +37,7 @@ const LoginPage = () => {
       <img className='loginImage' src={loginImage} alt='Sumato Connect'></img>
       <h1 className='loginTitle'>Sign in</h1>
       <InputField
-        placeholder='email id'
+        placeholder='Email Id'
         regex={regex.emailId.pattern}
         errMsg={regex.emailId.message}
         type='text'
@@ -46,7 +46,7 @@ const LoginPage = () => {
         getData={(data) => setEmailId (data)}
       />
       <InputField 
-        placeholder='password'
+        placeholder='Password'
         regex={regex.password.pattern}
         errMsg={regex.password.message}
         type='password'
