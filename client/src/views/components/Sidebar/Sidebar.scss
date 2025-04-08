@@ -27,14 +27,14 @@
     justify-content: center;
   }
   .subMenuItemReviewContainer {
-    margin-top: 10px;
+    margin-top: 20px;
     justify-content: center;
   }
   .subMenuItemViewContainer {
-    margin-top: 10px;
+    margin-top: 20px;
   }
   .subMenuItemSubMenuContainer {
-    margin-top: 10px;
+    margin-top: 20px;
     justify-content: center;
   }
 }
@@ -61,6 +61,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 20px;
 }
 
 // Handyman Main Container
@@ -70,6 +71,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-around;
+  gap: 10px;
 }
 
 // Handyman Title Container
@@ -83,6 +85,11 @@
   cursor: pointer;
 }
 .handymanText {
+  color: $primaryColor;
+  font-size: $mediumFontSize;
+  font-weight: $fontWeightNormal;
+}
+.handymanIcon {
   color: $primaryColor;
   font-size: $mediumFontSize;
   font-weight: $fontWeightNormal;
@@ -102,7 +109,7 @@
   justify-content: center;
 }
 .subMenuContainer.Expand {margin-top: 10px}
-.subMenuContainer.Shrink {margin-top: 0px}
+.subMenuContainer.Shrink {margin-top: 10px}
 
 // Handyman Sub Menu Review Item Container
 .subMenuItemReviewContainer {
@@ -119,20 +126,34 @@
   flex-direction: row;
   align-items: center;
   justify-content: center;
+  margin-top: 20px;
   cursor: pointer;
 }
 .subMenuItemReviewContainer.active {
   .reviewText {
     text-decoration: underline;
   }
+  .reviewIconSpan {
+    display: inline-block;
+    border-bottom: 1px solid $primaryColor;
+    padding-bottom: 2px;
+  }
 }
 .subMenuItemViewContainer.active {
   .viewText {
     text-decoration: underline;
   }
+  .viewIconSpan {
+    display: inline-block;
+    border-bottom: 1px solid $primaryColor;
+    padding-bottom: 2px;
+  }
 }
 .subMenuItemReviewContainer.notActive {
   .reviewText {
+    text-decoration: none;
+  }
+  .reviewIconSpan {
     text-decoration: none;
   }
 }
@@ -146,9 +167,19 @@
   font-size: $normalFontSize;
   font-weight: $fontWeightNormal;
 }
+.reviewIcon {
+  color: $primaryColor;
+  font-size: $mediumFontSize;
+  font-weight: $fontWeightNormal;
+}
 .viewText {
   color: $primaryColor;
   font-size: $normalFontSize;
+  font-weight: $fontWeightNormal;
+}
+.viewIcon {
+  color: $primaryColor;
+  font-size: $mediumFontSize;
   font-weight: $fontWeightNormal;
 }
 
@@ -160,6 +191,7 @@
   align-items: center;
   justify-content: space-around;
   cursor: pointer;
+  gap: 10px;
 }
 .bookingTitleContainer {
   width: 100%;
@@ -170,6 +202,11 @@
   margin-top: 10px;
 }
 .bookingText {
+  color: $primaryColor;
+  font-size: $mediumFontSize;
+  font-weight: $fontWeightNormal;
+}
+.bookingIcon {
   color: $primaryColor;
   font-size: $mediumFontSize;
   font-weight: $fontWeightNormal;
@@ -186,6 +223,11 @@
 .subMenuItemSubMenuContainer.active {
   .reviewText {
     text-decoration: underline;
+  }
+  .reviewIconSpan {
+    display: inline-block;
+    border-bottom: 1px solid $primaryColor;
+    padding-bottom: 2px;
   }
 }
 .subMenuItemSubMenuContainer.noActive {

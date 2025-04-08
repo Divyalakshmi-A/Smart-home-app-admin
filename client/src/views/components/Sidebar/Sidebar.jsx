@@ -36,7 +36,7 @@ const Sidebar = () => {
             {
               expandSidebar
                 ? <span className='handymanText'>Handyman</span>
-                : <FaUserCog className='handymanAngleIcon'/>
+                : <FaUserCog className='handymanIcon'/>
             }
             {
               expandHandymanMenu
@@ -51,14 +51,14 @@ const Sidebar = () => {
                   {
                     expandSidebar
                       ? <span className='reviewText'>Review</span>
-                      : <FaRankingStar className='handymanAngleIcon'/>
+                      : <span className='reviewIconSpan'><FaRankingStar className='reviewIcon'/></span>
                   }
                 </div>
                 <div className={`subMenuItemViewContainer ${isViewPathActive ? 'active' : 'notActive'}`} onClick={viewOnClickHandler}>
                   {
                     expandSidebar
                       ? <span className='viewText'>View</span>
-                      : <FaCircleInfo className='handymanAngleIcon' />
+                      : <span className='viewIconSpan'><FaCircleInfo className='viewIcon' /></span>
                   }
                 </div>
               </div>
@@ -70,7 +70,7 @@ const Sidebar = () => {
             {
               expandSidebar
                 ? <span className='handymanText'>Booking</span>
-                : <FaBook className='handymanAngleIcon'/>
+                : <FaBook className='bookingIcon'/>
             }
             {
               expandBookingMenu
@@ -85,7 +85,7 @@ const Sidebar = () => {
                   {
                     expandSidebar
                       ? <span className='reviewText'>Review</span>
-                      : <FaRankingStar className='handymanAngleIcon'/>
+                      : <span className='reviewIconSpan'><FaRankingStar className='reviewIcon'/></span>
                   }
                 </div>
               </div>
