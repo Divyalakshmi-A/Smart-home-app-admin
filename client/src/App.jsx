@@ -19,7 +19,7 @@ const App = () => {
 
           <Route path='/' element={<SessionRoute><Home /></SessionRoute>} />
 
-          <Route path='/login' element={<Login/>} />
+          <Route path='/login' element={<Login />} />
 
         </Routes>
       </BrowserRouter>
