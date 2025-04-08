@@ -1,0 +1,212 @@
+@use '@/views/components/Theme/variables' as *;
+
+.sidebarMainContainer {
+  background-color: $secondaryColor;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+}
+
+.sidebarMainContainer.Expand {
+  width: 15dvw;
+}
+.sidebarMainContainer.Shrink {
+  width: 5dvw;
+  .menuContainer {
+    justify-content: center;
+    padding-right: 0px;
+  }
+  .handymanTitleContainer {
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .bookingTitleContainer {
+    margin-top: 20px;
+    justify-content: center;
+  }
+  .subMenuItemReviewContainer {
+    margin-top: 10px;
+    justify-content: center;
+  }
+  .subMenuItemViewContainer {
+    margin-top: 10px;
+  }
+  .subMenuItemSubMenuContainer {
+    margin-top: 10px;
+    justify-content: center;
+  }
+}
+
+.menuContainer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  padding-right: 20px;
+  padding-top: 10px;
+}
+.menuIcon {
+  width: 20px;
+  height: 20px;
+  color: $primaryColor;
+  cursor: pointer;
+}
+
+// Main Container
+.menuItemContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+// Handyman Main Container
+.menuItemHandymanContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+}
+
+// Handyman Title Container
+.handymanTitleContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 10px;
+  cursor: pointer;
+}
+.handymanText {
+  color: $primaryColor;
+  font-size: $mediumFontSize;
+  font-weight: $fontWeightNormal;
+}
+.handymanAngleIcon {
+  color: $primaryColor;
+  font-size: $mediumFontSize;
+  font-weight: $fontWeightNormal;
+}
+
+// Handyman Sub Menu Container
+.subMenuContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.subMenuContainer.Expand {margin-top: 10px}
+.subMenuContainer.Shrink {margin-top: 0px}
+
+// Handyman Sub Menu Review Item Container
+.subMenuItemReviewContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  cursor: pointer;
+}
+.subMenuItemViewContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.subMenuItemReviewContainer.active {
+  .reviewText {
+    text-decoration: underline;
+  }
+}
+.subMenuItemViewContainer.active {
+  .viewText {
+    text-decoration: underline;
+  }
+}
+.subMenuItemReviewContainer.notActive {
+  .reviewText {
+    text-decoration: none;
+  }
+}
+.subMenuItemViewContainer.notActive {
+  .viewText {
+    text-decoration: none;
+  }
+}
+.reviewText {
+  color: $primaryColor;
+  font-size: $normalFontSize;
+  font-weight: $fontWeightNormal;
+}
+.viewText {
+  color: $primaryColor;
+  font-size: $normalFontSize;
+  font-weight: $fontWeightNormal;
+}
+
+// Booking Container
+.menuItemBookingContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  cursor: pointer;
+}
+.bookingTitleContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 10px;
+}
+.bookingText {
+  color: $primaryColor;
+  font-size: $mediumFontSize;
+  font-weight: $fontWeightNormal;
+}
+
+.subMenuItemSubMenuContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  cursor: pointer;
+}
+.subMenuItemSubMenuContainer.active {
+  .reviewText {
+    text-decoration: underline;
+  }
+}
+.subMenuItemSubMenuContainer.noActive {
+  .reviewText {
+    text-decoration: none;
+  }
+}
+@media screen and (min-width: 481px) and (max-width: 900px) {
+  .sidebarMainContainer.Expand {
+    width: 30dvw;
+  }
+  .sidebarMainContainer.Shrink {
+    width: 10dvw;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .sidebarMainContainer.Expand {
+    width: 35dvw;
+  }
+  .sidebarMainContainer.Shrink {
+    width: 10dvw;
+  }
+}

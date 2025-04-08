@@ -1,0 +1,17 @@
+.staticMainContainer {
+  display: grid;
+  grid-template-rows: 10dvh 1fr 5dvh;
+  height: 100dvh;
+}
+
+.staticBodyContainer {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.staticContentContainer {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}

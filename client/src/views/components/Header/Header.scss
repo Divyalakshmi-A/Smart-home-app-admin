@@ -1,0 +1,76 @@
+@use '@/views/components/Theme/variables' as *;
+
+.headerMainContainer {
+  background-color: $secondaryColor;
+  width: 100dvw;
+  height: 10dvh;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+}
+
+.headerLogoDiv {
+  height: 100%;
+  width: 70px;
+  margin-left: 20px;
+}
+.headerLogo {
+  height: 100%;
+  width: 100%;
+}
+
+// Profile Section
+// Main Wrapper
+.profileIconWrapper {
+  height: 100%;
+  width: 5%;
+  position: relative;
+}
+
+// Icon
+.headerUserIconDiv {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.headerUserIcon {
+  color: $primaryColor;
+  height: 25px;
+  width: 25px;
+}
+
+// Dropdown
+.headerProfileOptionContainer {
+  position: absolute;
+  background-color: black;
+  top: 100%;
+  right: 0;
+  z-index: 1000;
+  border-bottom-right-radius: 5px;
+  border-bottom-left-radius: 5px;
+}
+.profileSettingDiv {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 10px;
+}
+.profileLogoutDiv {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 10px;
+}
+.profileOptionIcon {
+  color: $primaryColor;
+  height: 20px;
+  width: 20px;
+}
+.profileOptionText {
+  color: $primaryColor;
+}

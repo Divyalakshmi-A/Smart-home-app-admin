@@ -1,0 +1,16 @@
+@use '@/views/components/Theme/variables' as *;
+
+.footerMainContainer {
+  position: static;
+  bottom: 0;
+  height: 5dvh;
+  width: 100dvw;
+  background-color: $secondaryColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footerText {
+  color: $primaryColor;
+}
