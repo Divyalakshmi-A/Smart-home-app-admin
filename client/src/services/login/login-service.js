@@ -33,7 +33,7 @@ const loginService = async (emailId, password, navigate) => {
 
     // Making API request
     axios.post (
-      `${handymanSrvURL}/admin/login`,
+      `${handymanSrvURL}/api/admin/login`,
       body,
       header
     ).then ((value) => {
