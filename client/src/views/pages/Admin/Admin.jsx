@@ -3,7 +3,6 @@ import {FaBook, FaUser, FaEye} from 'react-icons/fa';
 import {FaRankingStar} from 'react-icons/fa6';
 
 import Header from '../../components/Header/Header';
-import Footer from '../../components/Footer/Footer';
 import Sidebar from '../../components/Sidebar/Sidebar';
 
 import './Admin.scss';
@@ -51,7 +50,6 @@ const Admin = () => {
           <Outlet />
         </div>
       </div>
-      <Footer />
     </div>
   );
 };
