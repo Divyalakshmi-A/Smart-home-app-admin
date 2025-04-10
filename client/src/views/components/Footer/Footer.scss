@@ -5,12 +5,13 @@
   bottom: 0;
   height: 5dvh;
   width: 100dvw;
-  background-color: $secondaryColor;
+  background-color: $primaryColor;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .footerText {
-  color: $primaryColor;
+  color: $secondaryColor;
+  font-weight: $fontWeightNormal;
 }

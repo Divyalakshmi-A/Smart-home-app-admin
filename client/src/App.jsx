@@ -1,10 +1,10 @@
 import {BrowserRouter, Routes, Route, Navigate, Outlet} from 'react-router-dom';
 
+import Admin from './views/pages/Admin/Admin.jsx';
 import Login from './views/pages/login/login.jsx';
-import Home from './views/pages/home/home.jsx';
-import Static from './views/pages/Static/Static.jsx';
-import Review from './views/pages/Review/Review.jsx';
-import View from './views/pages/View/View.jsx';
+import Home from './views/pages/Admin/home/home.jsx';
+import Review from './views/pages/Admin/Review/Review.jsx';
+import View from './views/pages/Admin/View/View.jsx';
 
 import './App.css';
 
@@ -20,16 +20,19 @@ const App = () => {
       <BrowserRouter>
         <Routes>
 
+          {/* Protected Routes */}
           <Route element={<SessionRoute />}>
-            <Route element={<Static />}>
+
+            {/* Admin Routes */}
+            <Route element={<Admin />}>
               <Route path='/' element={<Home />} />
               <Route path='/handyman/review' element={<Review />}/>
-              <Route path='/handyman/review/view' element={<View />}/>
-              <Route path='/booking/review' element={<Review />}/>
-              <Route path='/booking/review/view' element={<View />}/>
+              <Route path='/handyman/view' element={<View />}/>
             </Route>
+
           </Route>
 
+          {/* Public Routes */}
           <Route path='/login' element={<Login />} />
 
         </Routes>
