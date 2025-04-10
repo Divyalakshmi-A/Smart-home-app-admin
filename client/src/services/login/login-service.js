@@ -12,7 +12,7 @@ import Toast from '../../views/components/Toast/Toast';
 const loginService = async (emailId, password, navigate) => {
 
   // Both email and password value are required
-  if(!emailId && !password){
+  if(!emailId || !password){
     Toast ('Email ID and Password are required', 'Warning');
     return;
   }

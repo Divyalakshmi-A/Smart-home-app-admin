@@ -23,6 +23,10 @@
   align-items: center;
   justify-content: space-between;
 }
+.inputFieldDiv.Error {border: 1px solid red}
+.inputFieldDiv.NoError {border: none}
+.inputFieldDiv.focused.Error {border: 1px solid red}
+.inputFieldDiv.focused.NoError {border: 1px solid black}
 
 .inputField {
   width: 100%;
