@@ -45,6 +45,7 @@ const InputField = (props) => {
   const onChangedHandler = (e) => {
     const data = e.target.value;
     setValue (data);
+    props.getData (data);
 
     if(!data) {
       setDisplayError (false);
@@ -56,7 +57,6 @@ const InputField = (props) => {
     } else {
       setDisplayError (false);
     }
-    props.getData (data);
   };
 
   return (
