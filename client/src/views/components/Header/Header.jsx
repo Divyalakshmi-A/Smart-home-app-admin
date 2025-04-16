@@ -1,7 +1,8 @@
 import {Component, useEffect, useRef, useState} from 'react';
 
 import {useNavigate} from 'react-router-dom';
-import {FaUser, FaSignOutAlt, FaGasPump} from 'react-icons/fa';
+import {FaUser, FaSignOutAlt} from 'react-icons/fa';
+import {FaGear} from 'react-icons/fa6';
 
 import logo from '../../../assets/logos/SumatoConnectDarkThemeLogo.png';
 
@@ -69,7 +70,7 @@ const Header = () => {
           showProfileOption && (
             <div className='headerProfileOptionContainer'>
               <div className='profileSettingDiv'>
-                <FaGasPump className='profileOptionIcon'/>
+                <FaGear className='profileOptionIcon'/>
                 <text className='profileOptionText'>Setting</text>
               </div>
               <div className='profileLogoutDiv' onClick={handleLogout}>
