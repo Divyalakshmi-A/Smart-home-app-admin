@@ -22,7 +22,9 @@ import './login.scss';
 const LoginPage = () => {
 
   const [emailId, setEmailId] = useState ('');
+  const [isEmailIdValid, setIsEmailIdValid] = useState (false);
   const [password, setPassword] = useState ('');
+  const [isPasswordValid, setIsPasswordValid] = useState (false);
 
   // Initialize the Navigation Component
   const navigate = useNavigate ();
@@ -43,22 +45,30 @@ const LoginPage = () => {
         type='text'
         isRequired={true}
         width='300px'
-        getData={(data) => setEmailId (data)}
+        isEnabled={true}
+        getData={(data, isValid) => {
+          setEmailId (data);
+          setIsEmailIdValid (isValid);
+        }}
       />
-      <InputField 
+      <InputField
         placeholder='Password'
         regex={regex.password.pattern}
         errMsg={regex.password.message}
         type='password'
         isRequired={true}
         width='300px'
-        getData={(data) => setPassword (data)}
+        isEnabled={true}
+        getData={(data, isValid) => {
+          setPassword (data);
+          setIsPasswordValid (isValid);
+        }}
       />
       <div className='forgetPasswordDiv'>
         <text className='forgetPassword'>Forget Password ?</text>
       </div>
       <div className='loginButtonDiv'>
-        <Button onClick={loginButtonHandler} isEnabled={true} size='Small' isFilledButton={true} label='Login'/>
+        <Button onClick={loginButtonHandler} isEnabled={isEmailIdValid && isPasswordValid} size='Small' isFilledButton={true} label='Login'/>
       </div>
       <ToastContainer />
     </div>

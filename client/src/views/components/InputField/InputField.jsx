@@ -29,8 +29,8 @@ const InputField = (props) => {
 
   const [showPassword, setShowPassword] = useState (false);
   const [value, setValue] = useState ('');
-  const [displayError, setDisplayError] = useState (false);
   const [isFocused, setIsFocused] = useState (false);
+  const [displayError, setDisplayError] = useState (false);
 
   // This is used to check the props passed to the component and throw error if any prop is invalid
   PropTypes.checkPropTypes (InputField.propTypes, props, 'prop', 'InputField');
@@ -43,20 +43,21 @@ const InputField = (props) => {
 
   // Handler for the input field value change
   const onChangedHandler = (e) => {
+    if (displayError) setDisplayError (false);
     const data = e.target.value;
     setValue (data);
 
     if(!data) {
       setDisplayError (false);
-      return; 
     }
     
-    if(!valueRegexCheck (data)) {
+    const isValid = valueRegexCheck (data);
+    if(!isValid) {
       setDisplayError (true);
     } else {
       setDisplayError (false);
     }
-    props.getData (data);
+    props.getData (data, isValid);
   };
 
   return (
@@ -72,7 +73,7 @@ const InputField = (props) => {
           maxLength={props?.maxLength}
           minLength={props?.minLength}
           required={props?.isRequired}
-          disabled={props?.isEnabled}
+          disabled={!props?.isEnabled}
           onBlur={() => setIsFocused (false)}
           onFocus={() => setIsFocused (true)}
           value={value}
