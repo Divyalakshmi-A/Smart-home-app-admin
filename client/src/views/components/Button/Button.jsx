@@ -26,6 +26,8 @@ const Button = (props) => {
 
   return (
     <div className='button-component-main-container'>
+
+      {/* Button */}
       <button
         className={`button-component ${props.size} ${props.isEnabled ? 'enabled' : 'disabled'} ${props.isFilledButton ? 'filled' : 'outlined'}`}
         onClick={props.isEnabled ? props.onClick : undefined}
@@ -36,6 +38,7 @@ const Button = (props) => {
   );
 };
 
+// PropTypes for the Button component
 Button.propTypes = {
   'size':PropTypes.oneOf (['Small', 'Medium', 'Large', 'Default']).isRequired,
   'width':PropTypes.string,

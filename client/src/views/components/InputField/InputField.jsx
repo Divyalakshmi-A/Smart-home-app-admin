@@ -62,6 +62,8 @@ const InputField = (props) => {
   return (
     <div className='inputField-component-main-container'>
       <div className={`inputFieldDiv ${isFocused ? 'focused' : 'notFocused'}`} style={{'width':props.width}}>
+
+        {/* Input */}
         <input
           placeholder={props.placeholder}
           type={props.type === 'password' ? showPassword ? 'text' : 'password' : props.type}
@@ -75,6 +77,7 @@ const InputField = (props) => {
           onFocus={() => setIsFocused (true)}
           value={value}
         ></input>
+        {/* Suffix Icon */}
         {
           props.type === 'password'
             ? <div className='passwordIcon' onClick={() => setShowPassword (!showPassword)}>
@@ -87,6 +90,7 @@ const InputField = (props) => {
             : null
         }
       </div>
+      {/* Error Text */}
       {
         displayError 
           ? <text className='inputFieldError'>{props?.errMsg ? props?.errMsg : 'Invalid value'}</text>
@@ -96,6 +100,7 @@ const InputField = (props) => {
   );
 };
 
+// PropTypes for the InputField component
 InputField.propTypes = {
   'placeholder':PropTypes.string.isRequired,
   'type':PropTypes.oneOf (['text', 'password', 'description']).isRequired,

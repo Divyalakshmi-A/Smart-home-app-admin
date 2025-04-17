@@ -43,6 +43,8 @@ const Sidebar = (props) => {
 
   return (
     <div className={`sidebarMainContainer ${expandSidebar ? 'Expand' : 'Shrink'}`}>
+
+      {/* Menu Icon and Text */}
       <div className='menuContainer'>
         {
           expandSidebar && (
@@ -51,6 +53,8 @@ const Sidebar = (props) => {
         }
         <FaBars className='menuIcon' onClick={() => setExpandSidebar (!expandSidebar)}/>  
       </div>
+
+      {/* Main Menu Container */}
       <div className='menuItemsContainer'>
         {
 
@@ -61,12 +65,16 @@ const Sidebar = (props) => {
             // By checking if the index is equal to the expanded menu item index
             const isExpanded = expandMenuItemIndex === index;
             return (
+
+              // Main Menu
               <div className='menuAndSubmenuContainer' key={index}>
                 <div 
                   className={`menuItemDiv ${expandSidebar ? 'Expand' : 'Shrink'}`}
                   key={index}
                   onClick={() => setExpandMenuItemIndex (() => isExpanded ? null : index)}
                 >
+
+                  {/* Main Menu Prefix Icon, Text & Suffix Icon */}
                   <div className='menuItemIcon'>
                     <item.icon />
                   </div>
@@ -85,6 +93,8 @@ const Sidebar = (props) => {
                     }
                   </div>
                 </div>
+
+                {/* SubMenu Container */}
                 <div className={`submenuContainer ${isExpanded ? 'Expand' : 'Shrink'}`}>
                   {
 
@@ -92,11 +102,15 @@ const Sidebar = (props) => {
                     // By checking if the menu item is expanded
                     isExpanded && item?.submenu.map ((submenuItem, subMenuIndex) => {
                       return (
+
+                        // SubMenu
                         <div 
                           className={`submenuItemDiv ${expandSidebar ? 'Expand' : 'Shrink'} ${selectedSubmenuIndex === subMenuIndex ? 'Active' : 'InActive'}`}
                           key={subMenuIndex}
                           onClick={() => handleSubmenuItemClick (submenuItem?.navPath, subMenuIndex)}
                         >
+
+                          {/* SubMenu Icon and Text */}
                           <div className='submenuItemIcon'>
                             <submenuItem.icon className='submenuIcon' />
                           </div>

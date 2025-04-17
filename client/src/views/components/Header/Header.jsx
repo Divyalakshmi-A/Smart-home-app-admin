@@ -56,12 +56,18 @@ const Header = () => {
 
   return (
     <div className='headerMainContainer'>
+
+      {/* Application Logo */}
       <div className='headerLogoDiv' onClick={() => navigate ('/')}>
         <img src={logo} alt='Sumato Connect' className='headerLogo' />
       </div>
+
+      {/* Application Title */}
       <div>
         <text className='headerMiddleText'>Admin Portal</text>
       </div>
+
+      {/* Profile Icon */}
       <div ref={dropdownRef} className='profileIconWrapper'>
         <div className='headerUserIconDiv' onClick={() => setShowProfileOption (!showProfileOption)}>
           <FaUser className='headerUserIcon'/>

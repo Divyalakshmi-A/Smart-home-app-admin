@@ -5,6 +5,7 @@ import Login from './views/pages/login/login.jsx';
 import Home from './views/pages/Admin/home/home.jsx';
 import Review from './views/pages/Admin/Review/Review.jsx';
 import View from './views/pages/Admin/View/View.jsx';
+import RouteAuth from './views/pages/Admin/RouteAuth.jsx';
 
 import './App.css';
 
@@ -24,7 +25,11 @@ const App = () => {
           <Route element={<SessionRoute />}>
 
             {/* Admin Routes */}
-            <Route element={<Admin />}>
+            <Route element={
+              <RouteAuth role='Admin'>
+                <Admin />
+              </RouteAuth>
+            }>
               <Route path='/' element={<Home />} />
               <Route path='/handyman/review' element={<Review />}/>
               <Route path='/handyman/view' element={<View />}/>
