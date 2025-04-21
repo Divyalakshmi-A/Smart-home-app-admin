@@ -26,7 +26,7 @@ const App = () => {
 
             {/* Admin Routes */}
             <Route element={
-              <RouteAuth role='Admin'>
+              <RouteAuth allowRole='Admin'>
                 <Admin />
               </RouteAuth>
             }>

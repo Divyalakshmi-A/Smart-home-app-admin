@@ -23,7 +23,7 @@ const decodeToken = async () => {
     const handymanSrvURL = import.meta.env.VITE_HANDYMAN_SRV_URL;
     
     // Calling decode token method to validate the token
-    const decodeData = await axios.post (
+    const decodeData = await axios.get (
       `${handymanSrvURL}/api/decode-token`,
       {},
       {

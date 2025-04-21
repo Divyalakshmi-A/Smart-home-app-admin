@@ -10,11 +10,11 @@ import {Navigate} from 'react-router-dom';
  * - Token is not valid nav to login.
  * - Also have Loading screen when these condition is checked.
  * 
- * @param {String} role
+ * @param {String} allowRole
  * @param {JSX.Element} children 
  * @returns {JSX.Element}
  */
-const RouteAuth = ({role, children}) => {
+const RouteAuth = ({allowRole, children}) => {
 
   const [isAllowed, setIsAllowed] = useState (true);
   const [isLoading, setIsLoading] = useState (false);
@@ -31,7 +31,7 @@ const RouteAuth = ({role, children}) => {
         // Calling decode token to validate token
         const response = await decodeToken ();
   
-        if(response.isValid && response.role === role) {
+        if(response.isValid && response.role === allowRole) {
           setIsAllowed (true);
           setIsLoading (false);
         } else {
@@ -46,7 +46,7 @@ const RouteAuth = ({role, children}) => {
     };
 
     validateToken ();
-  }, [role]);
+  }, [allowRole]);
 
   if (isLoading) return <div><h1>Loading...</h1></div>;
   if (isAllowed) return children;
