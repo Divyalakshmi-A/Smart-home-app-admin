@@ -1,0 +1,214 @@
+@use '@/views/components/Theme/variables' as *;
+
+// Sidebar Main Container
+.sidebarMainContainer {
+  background-color: $secondaryColor;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  transition: all 0.5s ease-in-out;
+}
+.sidebarMainContainer.Expand {
+  width: 12dvw;
+}
+.sidebarMainContainer.Shrink {
+  width: 5dvw;
+  .menuContainer {
+    justify-content: center;
+    padding-right: 0px;
+  }
+  .handymanTitleContainer {
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .bookingTitleContainer {
+    margin-top: 20px;
+    justify-content: center;
+  }
+  .subMenuItemReviewContainer {
+    margin-top: 20px;
+    justify-content: center;
+  }
+  .subMenuItemViewContainer {
+    margin-top: 20px;
+  }
+  .subMenuItemSubMenuContainer {
+    margin-top: 20px;
+    justify-content: center;
+  }
+  .menuIcon {
+    padding-right: 0px;
+  }
+}
+
+// Menu Title and Bar Icon
+.menuContainer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+}
+.menuText {
+  font-size: $normalFontSize;
+  font-weight: $fontWeightMedium;
+  color: $primaryColor;
+  padding-left: 10px;
+}
+.menuIcon {
+  width: 20px;
+  height: 20px;
+  color: $primaryColor;
+  cursor: pointer;
+  padding-right: 20px;
+}
+
+// Container for Menu Items
+.menuItemsContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+// Main Container for Menu and Submenu
+.menuAndSubmenuContainer{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+// Main Menu
+.menuItemDiv {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding-top: 20px;
+  cursor: pointer;
+}
+.menuItemDiv.Expand {
+  justify-content: start;
+  padding-left: 20px;
+  gap: 5px;
+}
+.menuItemDiv.Shrink {
+  justify-content: center;
+}
+.menuItemIcon {
+  width: 20px;
+  height: 20px;
+  color: $primaryColor;
+}
+.menuItemText {
+  font-size: $normalFontSize;
+  font-weight: $fontWeightMedium;
+  color: $primaryColor;
+}
+.menuItemAngleIcon {
+  width: 20px;
+  height: 20px;
+  color: $primaryColor;
+}
+
+// Main Container for Submenu
+.submenuContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.5s ease-out, opacity 0.5s ease-in;
+}
+.submenuContainer.Expand {
+  max-height: max-content;
+  opacity: 1;
+}
+
+// Sub Menu
+.submenuItemDiv {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding-top: 20px;
+  cursor: pointer;
+}
+.submenuItemDiv.Expand {
+  max-height: max-content;
+  justify-content: start;
+  margin-left: 35%;
+  gap: 10px;
+}
+.submenuItemDiv.Shrink {
+  justify-content: center;
+}
+.submenuItemDiv.Active {
+  .submenuItemText {
+    font-weight: $fontWeightBold;
+    text-decoration: underline;
+  }
+}
+.submenuItemDiv.InActive {
+  .submenuItemText {
+    font-weight: $fontWeightNormal;
+    text-decoration: none;
+  }
+}
+.submenuItemDiv.Shrink.Active {
+  .submenuItemIcon {
+    border-bottom: 1px solid $primaryColor;
+  }
+}
+.submenuItemIcon {
+  width: 20px;
+  height: 20px;
+  color: $primaryColor;
+  width: fit-content;
+}
+.submenuItemText {
+  font-size: $normalFontSize;
+  font-weight: $fontWeightNormal;
+  color: $primaryColor;
+}
+
+@media screen and (min-width: 901px) and (max-width: 1200px) {
+  .sidebarMainContainer.Expand {
+    max-width: 15dvw;
+    min-width: 17dvw;
+  }
+  .sidebarMainContainer.Shrink {
+    width: 8dvw;
+  }
+}
+
+@media screen and (min-width: 701px) and (max-width: 900px) {
+  .sidebarMainContainer.Expand {
+    width: 22dvw;
+    max-width: 20dvw;
+  }
+  .sidebarMainContainer.Shrink {
+    width: 10dvw;
+  }
+}
+
+@media screen and (min-width: 481px) and (max-width: 700px) {
+  .sidebarMainContainer.Expand {
+    max-width: 30dvw;
+    min-width: 30dvw;
+  }
+  .sidebarMainContainer.Shrink {
+    width: 10dvw;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .sidebarMainContainer.Expand {
+    width: 40dvw;
+  }
+  .sidebarMainContainer.Shrink {
+    width: 10dvw;
+  }
+}
