@@ -25,7 +25,6 @@ const decodeToken = async () => {
     // Calling decode token method to validate the token
     const decodeData = await axios.get (
       `${handymanSrvURL}/api/decode-token`,
-      {},
       {
         'headers':header
       }
