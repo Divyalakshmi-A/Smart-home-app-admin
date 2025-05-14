@@ -7,7 +7,7 @@
   font-family: $fontFamily;
 
   button {
-    border: none;
+    border: 0.1px;
     border-radius: 5px;
     padding: 5px 0px 5px 0px;
     display: flex;
@@ -29,32 +29,29 @@
     &.filledButton--Medium--disabled,
     &.filledButton--Large--disabled,
     &.filledButton--Default--disabled {
-  background-color: #f1f1f1;
+  background-color: #00000080;
   color: #d1d1d1;
   cursor: not-allowed;
     }
   }
 
-  // Optional width per size if not using inline width
-  .filledButton--Small--enabled,
-  .filledButton--Small--disabled {
-    width: 40%;
-  }
+.filledButton--Small--enabled,
+.filledButton--Small--disabled {
+  min-width: 80px;
+  max-width: 120px;
+}
 
-  .filledButton--Medium--enabled,
-  .filledButton--Medium--disabled {
-    width: 50%;
-  }
+.filledButton--Medium--enabled,
+.filledButton--Medium--disabled {
+  min-width: 120px;
+  max-width: 160px;
+}
 
-  .filledButton--Large--enabled,
-  .filledButton--Large--disabled {
-    width: 70%;
-  }
-
-  .filledButton--Default--enabled,
-  .filledButton--Default--disabled {
-    width: 100%;
-  }
+.filledButton--Large--enabled,
+.filledButton--Large--disabled {
+  min-width: 160px;
+  max-width: 220px;
+}
 
 .__icon {
     display: inline-flex;

@@ -1,0 +1,76 @@
+@use '@/views/components/Theme/variables' as *;
+
+.checkbox-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  margin-left: 30px;
+
+  // Hide native checkbox input
+  input[type='checkbox'] {
+    display: none;
+  }
+
+  // Custom checkbox box
+  .custom-box {
+    width: 20px;
+    height: 20px;
+    background-color: #fff;
+    border: 1.5px solid $secondaryColor;
+    border-radius: 6px;
+    position: relative;
+    transition: all 0.25s ease-in-out;
+
+    // Tick mark
+    &::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 6px;
+      width: 5px;
+      height: 10px;
+      border: solid transparent;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      opacity: 0;
+      transition: all 0.2s ease-in-out;
+    }
+  }
+
+// Checked state
+input[type='checkbox']:checked + .custom-box {
+  background-color: $primaryColor; 
+  border-color: $secondaryColor;
+
+  &::after {
+    border-color: $secondaryColor; 
+    opacity: 1;
+  }
+}
+
+  // Label beside checkbox
+  .checkbox-label {
+    font-size: 15px;
+    color: $secondaryColor;
+    line-height: 100%;
+    font-weight: 400;
+  }
+
+  // Disabled state
+  &.checkbox-disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+
+    .custom-box {
+      background-color: #f0f0f0;
+      border-color:  #5f5c5c;
+    }
+
+    .checkbox-label {
+      color: #5f5c5c;
+    }
+  }
+}

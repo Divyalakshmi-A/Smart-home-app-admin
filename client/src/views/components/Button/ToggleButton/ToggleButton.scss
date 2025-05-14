@@ -1,0 +1,62 @@
+@use '@/views/components/Theme/variables' as *;
+
+.toggle-switch {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+
+  input {
+    display: none;
+  }
+
+  .slider {
+    position: relative;
+    width: 50px;
+    height: 24px;
+    background-color: #ffffff; // unchecked state background
+    border-radius: 12px;
+    transition: background-color 0.3s ease;
+    margin-right: 8px;
+    border: 1px solid $secondaryColor;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      background-color: #000000; // unchecked circle color
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+  }
+
+  input:checked + .slider {
+    background-color: #000000; // checked state background
+  }
+
+  input:checked + .slider::before {
+    transform: translateX(26px);
+    background-color: #ffffff; // checked circle color
+    
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+
+    .slider {
+      &::before {
+        box-shadow: none;
+      }
+    }
+  }
+
+  .toggle-label {
+    font-size: 14px;
+    color: #333;
+  }
+}
