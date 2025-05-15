@@ -7,37 +7,212 @@
 }
 
 .button-component {
+  margin-left: 30px;
   border: none;
   cursor: pointer;
-  padding: 5px 0px 5px 0px;
+  padding: 5px 10px;
   border-radius: 5px;
   height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.3s;
+
+  &.Default { width: 100%; }
+  &.Small { width: 35%; }
+  &.Medium { width: 50%; }
+  &.Large { width: 70%; }
+
+  &.enabled {
+    cursor: pointer;
+  }
+
+  &.disabled {
+    cursor: not-allowed;
+  }
+
+  &.filled.enabled {
+    background-color: $secondaryColor;
+    color: $primaryColor;
+  }
+
+  &.filled.disabled {
+    background-color: #ddd6d6;
+    color: #8a8888;
+  }
+
+  &.outlined.enabled {
+    background-color: $primaryColor;
+    color: $secondaryColor;
+    border: 2px solid black;
+  }
+
+  &.outlined.disabled {
+    background-color: #ffffff;
+    color: #999999;
+    border: 2px solid #ccc;
+  }
 }
 
-.button-component.Default {width: 100%}
-.button-component.Small {width: 30%}
-.button-component.Medium {width: 50%}
-.button-component.Large {width: 70%}
+.__icon {
+  display: inline-flex;
+  align-items: center;
+}
 
-.button-component.enabled {
-  background-color: $secondaryColor;
-  color: $primaryColor;
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 30px;
   cursor: pointer;
+
+  input {
+    display: none;
+  }
+
+.custom-box {
+  width: 16px;
+  height: 16px;
+  border: 2px solid black; 
+  border-radius: 4px;
+  background-color: #fff;
+  position: relative;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+
+&::after {
+  content: '';
+  position: absolute;
+  top: 44%;            
+  left: 50%;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
 }
 
-.button-component.disabled {
-  background-color: #f1f1f1;
-  color: #d1d1d1;
-  cursor: not-allowed;
+  input:checked + .custom-box {
+    background-color: black; 
+    border-color: black;
+
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  &.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+
+    .custom-box {
+      border-color: #aaa;
+      background-color: #f5f5f5;
+
+      &::after {
+        border-color: #ccc;
+      }
+    }
+  }
+
+  .checkbox-label {
+    font-size: 14px;
+    color: $secondaryColor;
+  }
 }
 
-.button-component.filled {
-  background-color: $secondaryColor;
-  color: $primaryColor;
+// Radio styles
+.radio-wrapper {
+  margin-left: 30px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  input[type='radio'] {
+    display: none;
+  }
+
+.custom-circle {
+  width: 14px; 
+  height: 14px;
+  border: 2px solid $secondaryColor;
+  border-radius: 50%;
+  margin-right: 8px;
+  position: relative;
 }
 
-.button-component.outlined {
-  background-color: #f1f1f1;
-  color: $secondaryColor;
+input[type='radio']:checked + .custom-circle::after {
+  content: '';
+  width: 9px; // slightly larger inner dot
+  height: 9px;
+  background: $secondaryColor;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+}
+
+// Toggle styles
+.toggle-wrapper {
+  margin-left: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-wrapper input[type='checkbox'] {
+  display: none;
+}
+
+.slider {
+  position: relative;
+  width: 36px;
+  height: 16px;
+  background-color: white;
   border: 1px solid black;
+  border-radius: 20px;
+  transition: background-color 0.3s ease;
+}
+
+.slider::before {
+  content: '';
+  position: absolute;
+  height: 11px;
+  width: 11px;
+  left: 2px;
+  top: 2.5px;
+  background-color: black; /* <-- change from white to black */
+  border: 1px solid black;
+  border-radius: 50%;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+
+/* ON State */
+input[type='checkbox']:checked + .slider {
+  background-color: black;
+}
+
+input[type='checkbox']:checked + .slider::before {
+  transform: translateX(20px);
+  background-color: white;
+  border: none;
+}
+
+/* Disabled */
+.toggle-wrapper.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.toggle-label {
+  font-size: 12px;
+  color: $secondaryColor;
 }
