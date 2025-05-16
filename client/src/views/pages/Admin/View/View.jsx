@@ -1,14 +1,13 @@
 /* eslint-disable no-console */
+import {useState} from 'react';
 import './View.scss';
-import FilledButton from '../../../components/Button/FilledButton/FilledButton';
-// import OutlinedButton from '../../../components/Button/OutlinedButton/OutlinedButton';
-import CheckboxButton  from '../../../components/Button/CheckBoxButton/CheckboxButton';
-import RadioButton from '../../../components/Button/RadioButton/RadioButton';
-import ToggleButton from '../../../components/Button/ToggleButton/ToggleButton';
 import Button from '../../../components/Button/Button';
+import {FaWindowClose} from 'react-icons/fa';
 // import {FaLock} from 'react-icons/fa';
+import PopupModal from '../../../components/modals/Modals';
 
 const View = () => {
+  const [showModal, setShowModal] = useState ('hidden');
   return (
     <div>
       <h1>View Page</h1>
@@ -35,20 +34,19 @@ const View = () => {
       <CheckboxButton label='Male' />
       <CheckboxButton label='Male' disabled={true} /> */}
       <Button
-        size='Large'
+        size='Medium'
         label='Submit'
         onClick={(e) => console.log ('Checkbox checked:', e.target.checked)}
-        isEnabled={false}
+        isEnabled={true}    
       />
       <br></br>
       <Button
-        size='Small'
+        size='Default'
+        width='65px'
         label='Submit'
-        isEnabled={false}
-        
+        isFilledButton={true}        
       />
       <br></br>
-
       <Button
         type='checkbox'
         label='Accept Terms'
@@ -61,14 +59,24 @@ const View = () => {
         options={['Male', 'Female']}
         onChange={(value) => console.log ('Selected:', value)}
       />
-
       <br></br><br></br>
       <Button
         type='toggle'
         label='Enable Notifications'
         disabled={true}
       />
-
+      <div>
+        <button onClick={() => setShowModal ('visible')}>Open Popup</button>
+        <PopupModal
+          show={showModal}
+          title='Confirm Action'
+          Body={() => <p>Are you sure you want to proceed?</p>}
+          onSuccess={() => console.log ('Success!')}
+          onCancel={() => setShowModal ('hidden')}
+          successLabel='Submit'
+          cancelLabel='Cancel'
+        />
+      </div>
     </div>
   );
 };

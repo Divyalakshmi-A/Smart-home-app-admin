@@ -19,10 +19,21 @@
   gap: 6px;
   transition: all 0.3s;
 
-  &.Default { width: 100%; }
-  &.Small { width: 35%; }
-  &.Medium { width: 50%; }
-  &.Large { width: 70%; }
+&.Small {
+  min-width: 80px;
+  max-width: 100px;
+}
+
+&.Medium {
+  min-width: 120px;
+  max-width: 150px;
+}
+
+&.Large {
+  min-width: 160px;
+  max-width: 200px;
+}
+
 
   &.enabled {
     cursor: pointer;
@@ -187,7 +198,7 @@ input[type='radio']:checked + .custom-circle::after {
   height: 11px;
   width: 11px;
   left: 2px;
-  top: 2.5px;
+  top: 2px;
   background-color: black; /* <-- change from white to black */
   border: 1px solid black;
   border-radius: 50%;
