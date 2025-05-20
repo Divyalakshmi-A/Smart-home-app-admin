@@ -1,7 +1,9 @@
 import PropTypes from 'prop-types';
-import './Modal.scss';
-import Button from '../Button/Button';
 import {IoIosClose} from 'react-icons/io';
+
+import Button from '../Button/Button';
+
+import './Modal.scss';
 
 /**
  * PopupModal component that renders a modal dialog with a title, body, and action buttons.
