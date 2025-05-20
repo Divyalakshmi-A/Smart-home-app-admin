@@ -1,7 +1,3 @@
-@use '@/views/components/Theme/variables' as *;
-
-/* Modal.scss */
-
 .popup-overlay {
   position: fixed;
   top: 0;
@@ -17,17 +13,18 @@
 
 .popup-modal {
   position: relative;
-  background-color:#f8f5f5;
-  padding: 24px 32px;
+  background-color: #f8f5f5;
+  padding: 24px 24px 16px;
   border-radius: 12px;
-  width: 350px;
-  height: 170px; // increased for more spacing
-  max-width: 480px;
+  width: 325px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
   box-shadow: 0 4px 20px rgba(31, 22, 22, 0.2);
   animation: fadeIn 0.3s ease;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
 }
 
 .popup-header {
@@ -35,58 +32,53 @@
   margin-bottom: 8px;
 }
 
-.popup-header h2 {
-  font-size: 1.5rem;
+.popup-header h3 {
   margin: 0;
   color: #333;
+  font-size: 1.25rem;
 }
 
 .popup-body {
   text-align: center;
   font-size: 1rem;
   color: #555;
-  margin-bottom: auto;
+  margin: 8px 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
 }
 
 .popup-buttons {
-  position: absolute;
-  bottom: 16px;
-  left: 0;
-  right: 0;
   display: flex;
-  justify-content: space-between;
-  padding: 0 24px; // General horizontal padding
-  gap: 15px;
-}
-
-.popup-buttons button:first-child {
-  margin-left: 12px; // Move cancel button slightly to the left
-}
-
-.popup-buttons button:last-child {
-  margin-right: 15px; // Optional: ensure right button stays in place
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 25px;
+  margin-top: 16px;
+  flex-wrap: wrap;
 }
 
 .popup-buttons button {
   flex: 1;
-  padding: 18px 45px;
-  font-size: 1rem;
-  border-radius: 5px;
+  min-width: 100px;
+  padding: 12px 20px;
+  margin-left: 2px;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  white-space: nowrap;
 }
 
 .popup-close-icon {
   position: absolute;
-  top: 2px;
-  right: 10px;
+  top: 8px;
+  right: 12px;
   background: transparent;
   border: none;
   cursor: pointer;
   padding: 4px;
-  font-size: 2rem;
-  color: $secondaryColor;
+  font-size: 1.75rem;
+  color: rgb(65, 64, 64);
 }
 
-/* Fade-in animation */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -98,41 +90,31 @@
   }
 }
 
-/* Responsive styles */
-@media (max-width: 480px) {
+/* Responsive: Small screens like 300px */
+@media (max-width: 320px) {
   .popup-modal {
-    width: 90vw;
-    height: auto;
-    padding: 20px 16px;
-  }
-
-  .popup-header h2 {
-    font-size: 1.25rem;
+    width: 95vw;
+    padding: 16px;
   }
 
   .popup-body {
-    font-size: 0.95rem;
-    margin-bottom: 16px;
+    font-size: 0.9rem;
   }
 
   .popup-buttons {
-    position: static;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 0;
+    flex-direction: row;
+    gap: 8px;
     margin-top: 12px;
   }
 
   .popup-buttons button {
     width: 100%;
-    max-width: 250px;
-    padding: 14px 24px;
+    max-width: 240px;
+    font-size: 0.9rem;
   }
 
   .popup-close-icon {
-    top: 8px;
+    top: 4px;
     right: 8px;
     font-size: 1.5rem;
   }

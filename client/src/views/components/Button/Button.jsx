@@ -2,49 +2,70 @@ import PropTypes from 'prop-types';
 import './Button.scss';
 
 /**
- * Multi-purpose Button component:
- * - Default, Checkbox, Radio, Toggle types
- * - Small, Medium, Large, Default sizes
- * - Filled/Outlined styles
- * - Enabled/Disabled state
- * - Optional icons (left/right)
+ * Multi-purpose Button component supporting various types, sizes.
+ *
+ * @component
+ * @param {Object} props - Component props
+ * @param {'default'|'checkbox'|'radio'|'toggle'} [props.type='default'] - The button variant/type to render
+ * @param {'Small'|'Medium'|'Large'|'Default'} [props.size='Default'] -  The size of the button. Use 'Small', 'Medium', or 'Large' for predefined sizes, or leave as 'Default' to apply a custom or default size.
+ * @param {string} props.label                          - The text label displayed inside the button
+ * @param {string} [props.width]                        - Custom width (CSS string)
+ * @param {string} [props.height]                       - Custom height (CSS string)
+ * @param {string} [props.fontSize]                     - Custom font size (CSS string)
+ * @param {React.ReactElement} [props.icon]             - Optional icon element
+ * @param {'left'|'right'} [props.iconPosition='left']  - Position of the icon relative to the label
+ * @param {Function} [props.onClick]                    - Click event handler
+ * @param {boolean} [props.isEnabled=true]              - Whether the button/input is enabled
+ * @param {boolean} [props.isFilledButton=true]         - Whether the button uses filled styling vs outlined
+ * @param {string} [props.name]                         - Name attribute for radio inputs
+ * @param {boolean|string} [props.checked]              - Checked state for checkbox/radio/toggle
+ * @param {Function} [props.onChange]                   - Change event handler for inputs
+ * @param {string[]} [props.options=[]]                 - Options array for dynamic radio group
+ *
+ * @returns {JSX.Element|null} The rendered Button component or null if hidden.
  */
 const Button = ({
-  type = 'default',
-  size = 'Default',
-  label,
-  width,
-  height,
-  fontSize,
-  icon,
-  iconPosition = 'left',
-  onClick,
-  isEnabled = true,
-  isFilledButton = true,
-  name,
-  checked,
-  onChange,
-  options = []
+  type = 'default',         
+  size = 'Default',          
+  label,                    
+  width,                     
+  height,                    
+  fontSize,                
+  icon,                     
+  iconPosition = 'left',    
+  onClick,                 
+  isEnabled = true,          
+  isFilledButton = true,     
+  name,                     
+  checked,                   
+  onChange,                 
+  options = []               
 }) => {
+  // PropTypes runtime validation
   PropTypes.checkPropTypes (Button.propTypes, {
     type, size, label, width, height, fontSize, icon, iconPosition,
     onClick, isEnabled, isFilledButton, name, checked, onChange, options
   }, 'prop', 'Button');
 
-  const commonStyle = {
-    width,
-    height,
-    fontSize
-  };
+  // Common inline styles
+  const commonStyle = {width, height, fontSize};
 
+  /**
+   * Internal handler for toggle inputs
+   * @param {Event} e - Change event
+   */
   const handleToggleChange = (e) => {
-    if (isEnabled) e.checked=true;
-    else e.checked=false;
+    if (isEnabled) e.checked = true;
+    else e.checked = false;
   };
 
+  // Render a styled checkbox input when the type is 'checkbox'
   if (type === 'checkbox') {
     return (
-      <label className={`checkbox-wrapper ${isEnabled ? 'enabled' : 'disabled'}`} style={commonStyle}>
+      <label
+        className={`checkbox-wrapper ${isEnabled ? 'enabled' : 'disabled'}`}
+        style={commonStyle}
+      >
         <input
           type='checkbox'
           checked={checked}
@@ -57,10 +78,13 @@ const Button = ({
     );
   }
 
-  // Dynamic radio group rendering
+  // Render a styled checkbox input when the type is 'radio' 
   if (type === 'radio' && options.length) {
     return (
-      <div className={`radio-group-wrapper ${isEnabled ? 'enabled' : 'disabled'}`} style={commonStyle}>
+      <div
+        className={`radio-group-wrapper ${isEnabled ? 'enabled' : 'disabled'}`}
+        style={commonStyle}
+      >
         {options.map ((option, index) => (
           <label key={index} className='radio-wrapper'>
             <input
@@ -78,9 +102,13 @@ const Button = ({
     );
   }
 
+  // Render a styled checkbox input when the type is 'toggle'
   if (type === 'toggle') {
     return (
-      <label className={`toggle-wrapper ${isEnabled ? '' : 'disabled'}`} style={commonStyle}>
+      <label
+        className={`toggle-wrapper ${isEnabled ? '' : 'disabled'}`}
+        style={commonStyle}
+      >
         <input
           type='checkbox'
           checked={checked}
@@ -93,11 +121,13 @@ const Button = ({
     );
   }
 
-
+  // Default button
   return (
     <div className='button-component-main-container'>
       <button
-        className={`button-component ${size} ${isEnabled ? 'enabled' : 'disabled'} ${isFilledButton ? 'filled' : 'outlined'}`}
+        className={`button-component ${size} ${isEnabled ? 'enabled' : 'disabled'} ${
+          isFilledButton ? 'filled' : 'outlined'
+        }`}
         onClick={isEnabled ? onClick : undefined}
         disabled={!isEnabled}
         style={commonStyle}
@@ -110,13 +140,14 @@ const Button = ({
   );
 };
 
+// PropTypes definitions
 Button.propTypes = {
   'type':PropTypes.oneOf (['default', 'checkbox', 'radio', 'toggle']),
   'size':PropTypes.oneOf (['Small', 'Medium', 'Large', 'Default']),
   'width':PropTypes.string,
   'height':PropTypes.string,
   'fontSize':PropTypes.string,
-  'label':PropTypes.string,
+  'label':PropTypes.string.isRequired,
   'icon':PropTypes.element,
   'iconPosition':PropTypes.oneOf (['left', 'right']),
   'onClick':PropTypes.func,

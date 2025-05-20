@@ -34,7 +34,7 @@ const View = () => {
       <CheckboxButton label='Male' />
       <CheckboxButton label='Male' disabled={true} /> */}
       <Button
-        size='Medium'
+        size='Small'
         label='Submit'
         onClick={(e) => console.log ('Checkbox checked:', e.target.checked)}
         isEnabled={true}    
@@ -42,9 +42,9 @@ const View = () => {
       <br></br>
       <Button
         size='Default'
-        width='65px'
+        width='150px'
         label='Submit'
-        isFilledButton={true}        
+        isFilledButton={false}        
       />
       <br></br>
       <Button

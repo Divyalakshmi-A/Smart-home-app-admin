@@ -1,9 +1,33 @@
 import PropTypes from 'prop-types';
 import './Modal.scss';
 import Button from '../Button/Button';
-import {AiFillCloseCircle} from 'react-icons/ai';
+import {IoIosClose} from 'react-icons/io';
 
-const PopupModal = ({show, title, Body, onSuccess, onCancel, successLabel, cancelLabel}) => {
+/**
+ * PopupModal component that renders a modal dialog with a title, body, and action buttons.
+ *
+ * @param {Object} props
+ * @param {'visible'|'hidden'} props.show        - Controls visibility of the modal; renders only when 'visible'.
+ * @param {string} props.title                   - Title text displayed in the modal header.
+ * @param {React.ElementType} props.Body         - React component to render as the modal body content.
+ * @param {Function} props.onSuccess             - Callback invoked when the success button is clicked.
+ * @param {Function} props.onCancel              - Callback invoked when the cancel button or close icon is clicked.
+ * @param {string} [props.successLabel='Submit'] - Label text for the success button.
+ * @param {string} [props.cancelLabel='Cancel']  - Label text for the cancel button.
+ *
+ * @returns {JSX.Element|null} The modal JSX or null if hidden.
+ */
+const PopupModal = ({
+  show,
+  title,
+  // eslint-disable-next-line no-unused-vars
+  Body,
+  onSuccess,
+  onCancel,
+  successLabel,
+  cancelLabel
+}) => {
+  // Only render when show prop is 'visible'
   if (show !== 'visible') return null;
 
   return (
@@ -14,27 +38,37 @@ const PopupModal = ({show, title, Body, onSuccess, onCancel, successLabel, cance
         aria-modal='true'
         aria-labelledby='popup-title'
       >
-        <button className='popup-close-icon' onClick={() => onCancel ?.()}>
-          <AiFillCloseCircle />
+        {/* Close icon button in top-right */}
+        <button
+          className='popup-close-icon'
+          onClick={() => onCancel ?.()}
+          aria-label='Close modal'
+        >
+          <IoIosClose />
         </button>
 
+        {/* Modal header with title */}
         <div className='popup-header'>
-          <h2 id='popup-title'>{title}</h2>
+          <h3 id='popup-title'>{title}</h3>
         </div>
 
+        {/* Modal body rendering passed-in component */}
         <div className='popup-body'>
           <Body />
         </div>
 
+        {/* Action buttons container */}
         <div className='popup-buttons'>
+          {/* Cancel button (outlined) */}
           <Button
-            size='Default'
+            size='Small'
             isFilledButton={false}
             onClick={() => onCancel ?.()}
             label={cancelLabel}
           />
+          {/* Success button (filled) */}
           <Button
-            size='Large'
+            size='Small'
             onClick={() => {
               onSuccess ?.();
               onCancel ?.();
@@ -47,16 +81,18 @@ const PopupModal = ({show, title, Body, onSuccess, onCancel, successLabel, cance
   );
 };
 
+// Prop types validation
 PopupModal.propTypes = {
   'show':PropTypes.string.isRequired,
   'title':PropTypes.string.isRequired,
-  'Body':PropTypes.func.isRequired,
+  'Body':PropTypes.elementType.isRequired,
   'onSuccess':PropTypes.func.isRequired,
   'onCancel':PropTypes.func.isRequired,
   'successLabel':PropTypes.string,
   'cancelLabel':PropTypes.string
 };
 
+// Default prop values
 PopupModal.defaultProps = {
   'successLabel':'Submit',
   'cancelLabel':'Cancel'

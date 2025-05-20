@@ -56,11 +56,11 @@
   &.outlined.enabled {
     background-color: $primaryColor;
     color: $secondaryColor;
-    border: 2px solid black;
+    border: 2px solid rgb(119, 111, 111);
   }
 
   &.outlined.disabled {
-    background-color: #ffffff;
+    background-color: $primaryColor;
     color: #999999;
     border: 2px solid #ccc;
   }
@@ -85,9 +85,9 @@
 .custom-box {
   width: 16px;
   height: 16px;
-  border: 2px solid black; 
+  border: 2px solid $secondaryColor; 
   border-radius: 4px;
-  background-color: #fff;
+  background-color: $primaryColor;
   position: relative;
   transition: background-color 0.3s ease, border-color 0.3s ease;
 
@@ -107,8 +107,8 @@
 }
 
   input:checked + .custom-box {
-    background-color: black; 
-    border-color: black;
+    background-color: $secondaryColor; 
+    border-color: $secondaryColor;
 
     &::after {
       opacity: 1;
@@ -186,8 +186,8 @@ input[type='radio']:checked + .custom-circle::after {
   position: relative;
   width: 36px;
   height: 16px;
-  background-color: white;
-  border: 1px solid black;
+  background-color: $primaryColor;
+  border: 1px solid $secondaryColor;
   border-radius: 20px;
   transition: background-color 0.3s ease;
 }
@@ -199,8 +199,8 @@ input[type='radio']:checked + .custom-circle::after {
   width: 11px;
   left: 2px;
   top: 2px;
-  background-color: black; /* <-- change from white to black */
-  border: 1px solid black;
+  background-color: $secondaryColor; /* <-- change from white to black */
+  border: 1px solid $primaryColor;
   border-radius: 50%;
   transition: transform 0.3s ease, background-color 0.3s ease;
 }
@@ -208,12 +208,12 @@ input[type='radio']:checked + .custom-circle::after {
 
 /* ON State */
 input[type='checkbox']:checked + .slider {
-  background-color: black;
+  background-color: $secondaryColor;
 }
 
 input[type='checkbox']:checked + .slider::before {
   transform: translateX(20px);
-  background-color: white;
+  background-color: $primaryColor;
   border: none;
 }
 
