@@ -1,5 +1,3 @@
-import './View.scss';
-
 const View = () => {
   return (
     <div>
