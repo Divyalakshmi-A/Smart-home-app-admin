@@ -1,0 +1,79 @@
+@mixin container {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border: 1px solid #aaa;
+  box-shadow: 0px 3px 5px -1px  rgba(0, 0, 0, 0.25);
+}
+
+@mixin table-container {
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: auto;
+  background-color: #fff;
+  border-radius: 10px;
+}
+
+@mixin custom-table {
+  margin-right: 185px;
+  margin-left: 20px;
+  width: 85%;
+  max-width: 2000px;
+  height: auto;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  text-align: left;
+
+  thead {
+    background-color: #000000CC;
+
+    th {
+      padding: 20px 16px; // Changed: balanced horizontal padding
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #000000CC;
+
+      &:first-child {
+        border-top-left-radius: 8px;
+        border-bottom-left-radius: 8px;
+      }
+
+      &:last-child {
+        border-top-right-radius: 8px;
+        border-bottom-right-radius: 8px;
+        text-align: right;
+        padding-right: 24px; // Reduced from 30px
+      }
+    }
+  }
+
+ tbody tr {
+    border-top: 1px solid #ffffff;
+
+    &:nth-child(even) {
+      background-color: #ffffff;
+    }
+
+    &:nth-child(odd) {
+      background-color: #EBEBEBCC;
+    }
+
+    td {
+      padding: 16px;
+      color: #000000cc;
+
+      &:first-child {
+        border-top-left-radius: 8px;
+        border-bottom-left-radius: 8px;
+      }
+
+      &:last-child {
+        border-top-right-radius: 8px;
+        border-bottom-right-radius: 8px;
+        padding-right: 24px;
+        text-align: right;
+      }
+    }
+  }
+}

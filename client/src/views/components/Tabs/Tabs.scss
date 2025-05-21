@@ -1,0 +1,30 @@
+@use '@/views/components/Theme/variables' as *;
+
+.tab-container {
+  display: flex;
+  padding-left: 30px;
+  gap: 1.5rem;
+  
+
+  .tab-item {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #6b7280; // gray-500
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      color: #111827; // gray-900
+    }
+
+    &.active {
+      color: #000;
+      font-weight: 500;
+      border-bottom-color: #000; // black underline
+    }
+  }
+}
