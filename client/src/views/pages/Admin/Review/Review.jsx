@@ -1,6 +1,5 @@
 import './Review.scss';
 
-
 const Review = () => {
   return (
     <div>
