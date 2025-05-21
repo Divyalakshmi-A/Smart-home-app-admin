@@ -2,35 +2,81 @@
 
 .pagination {
   display: flex;
-  justify-content: center;  
+  justify-content: flex-end;
   align-items: center;
   gap: 6px;
   padding: 5px;
-  border: 1px solid #aaa;
+  border: 1px solid $tertiaryColor;
   border-radius: 10px;
-  margin: 20px auto;         
-  width: fit-content;       
-  box-shadow: 0px 3px 5px -1px  rgba(0, 0, 0, 0.25);
+  margin: 20px 0 20px auto;
+  width: fit-content;
+  box-shadow: 0px 3px 5px -1px rgba(0, 0, 0, 0.25);
 
   button {
     padding: 6px 12px;
-    border: 0px solid #000000B2;
-    background: #fff;
+    border: 0px solid $secondaryColor;
+    background: $primaryColor;
     cursor: pointer;
     border-radius: 4px;
-    font-size: 14px;
+    font-size: $normalFontSize;
 
     &:disabled {
-      color: #aaa;
+      color: $tertiaryColor;
       cursor: not-allowed;
     }
 
     &.active {
-      background: #ffffff;
-      font-weight: 700;
-      border: 0.5px solid #ccc;
+      background: $primaryColor;
+      font-weight: $fontWeightBold;
+      border: 0.5px solid $tertiaryColor;
       border-radius: 0px;
-      border-color: #000000;
+      border-color: $secondaryColor;
+    }
+  }
+}
+
+@media screen and (min-width: 901px) and (max-width: 1200px) {
+  .pagination {
+    gap: 5px;
+
+    button {
+      padding: 5px 10px;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+@media screen and (min-width: 701px) and (max-width: 900px) {
+  .pagination {
+    gap: 4px;
+
+    button {
+      padding: 4px 9px;
+      font-size: 0.85rem;
+    }
+  }
+}
+
+@media screen and (min-width: 481px) and (max-width: 700px) {
+  .pagination {
+    gap: 4px;
+
+    button {
+      padding: 3px 8px;
+      font-size: 0.8rem;
+    }
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+
+    button {
+      padding: 3px 6px;
+      font-size: 0.75rem;
     }
   }
 }

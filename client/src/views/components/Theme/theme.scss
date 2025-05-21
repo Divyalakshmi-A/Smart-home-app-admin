@@ -1,7 +1,9 @@
+@use '@/views/components/Theme/variables' as *;
+
 @mixin container {
-  background-color: #ffffff;
+  background-color: $primaryColor;
   padding: 1.5rem;
-  border: 1px solid #aaa;
+  border: 1px solid $tertiaryColor;
   box-shadow: 0px 3px 5px -1px  rgba(0, 0, 0, 0.25);
 }
 
@@ -11,7 +13,7 @@
   justify-content: center;
   align-items: center;
   overflow-x: auto;
-  background-color: #fff;
+  background-color: $primaryColor;
   border-radius: 10px;
 }
 
@@ -26,13 +28,13 @@
   text-align: left;
 
   thead {
-    background-color: #000000CC;
+    background-color: $secondaryColor;
 
     th {
       padding: 20px 16px; // Changed: balanced horizontal padding
-      font-weight: 700;
-      color: #ffffff;
-      background-color: #000000CC;
+      font-weight: $fontWeightBold;
+      color: $primaryColor;
+      background-color: $secondaryColor;
 
       &:first-child {
         border-top-left-radius: 8px;
@@ -49,19 +51,19 @@
   }
 
  tbody tr {
-    border-top: 1px solid #ffffff;
+    border-top: 1px solid $primaryColor;
 
     &:nth-child(even) {
-      background-color: #ffffff;
+      background-color: $primaryColor;
     }
 
     &:nth-child(odd) {
-      background-color: #EBEBEBCC;
+      background-color: $tertiaryColor;
     }
 
     td {
       padding: 16px;
-      color: #000000cc;
+      color: $secondaryColor;
 
       &:first-child {
         border-top-left-radius: 8px;
