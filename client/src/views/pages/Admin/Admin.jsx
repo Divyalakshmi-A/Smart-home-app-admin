@@ -1,6 +1,10 @@
 import {Outlet} from 'react-router-dom';
-import {FaBook, FaUser, FaEye} from 'react-icons/fa';
-import {FaRankingStar} from 'react-icons/fa6';
+import {FaUser, FaBook, FaUserCog} from 'react-icons/fa';
+import {IoSettingsSharp} from 'react-icons/io5';
+import {TbLayoutDashboardFilled} from 'react-icons/tb';
+import {BiSolidReport} from 'react-icons/bi';
+import {HiDocumentCheck, HiUser} from 'react-icons/hi2';
+
 
 import Header from '../../components/Header/Header';
 import Sidebar from '../../components/Sidebar/Sidebar';
@@ -17,25 +21,40 @@ const Admin = () => {
   // Define the menu items for the sidebar
   const menuItemsList = [
     {
-      'icon':FaUser,
-      'text':'Handyman',
+      'icon':TbLayoutDashboardFilled,
+      'text':'Dashboard',
+      'navPath':'/dashboard'
+    },
+    {
+      'icon':HiDocumentCheck,
+      'text':'Approval Request',
+      'navPath':'/approval-request'
+    },
+    {
+      'icon':BiSolidReport,
+      'text':'Reports',
       'submenu':[
         {
-          'text':'Review',
-          'navPath':'/handyman/review',
-          'icon':FaRankingStar
+          'text':'Handyman',
+          'navPath':'/reports/handyman',
+          'icon':FaUserCog
         },
         {
-          'text':'View',
-          'navPath':'/handyman/view',
-          'icon':FaEye
+          'text':'Bookings',
+          'navPath':'/Reports/bookings',
+          'icon':FaBook
+        },
+        {
+          'text':'User',
+          'navPath':'/Reports/user',
+          'icon':FaUser
         }
       ]
     },
     {
-      'icon':FaBook,
-      'text':'Booking',
-      'submenu':[]
+      'icon':IoSettingsSharp,
+      'text':'Settings',
+      'navPath':'/settings'
     }
   ];
 

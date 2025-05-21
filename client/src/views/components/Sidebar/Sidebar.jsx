@@ -41,6 +41,13 @@ const Sidebar = (props) => {
     navigate (navPath);
   };
 
+  // Function to handle single item click
+  const handleSingleItemClick = (navPath, index) => {
+    setExpandMenuItemIndex (null); 
+    setSelectedSubmenuIndex (index);
+    navigate (navPath);
+  };
+
   return (
     <div className={`sidebarMainContainer ${expandSidebar ? 'Expand' : 'Shrink'}`}>
 
@@ -64,14 +71,20 @@ const Sidebar = (props) => {
             // To get the index of the expanded menu item 
             // By checking if the index is equal to the expanded menu item index
             const isExpanded = expandMenuItemIndex === index;
+            const hasSubmenu = Array.isArray (item?.submenu) && item.submenu.length > 0;
             return (
 
               // Main Menu
               <div className='menuAndSubmenuContainer' key={index}>
                 <div 
                   className={`menuItemDiv ${expandSidebar ? 'Expand' : 'Shrink'}`}
-                  key={index}
-                  onClick={() => setExpandMenuItemIndex (() => isExpanded ? null : index)}
+                  onClick={() => {
+                    if(hasSubmenu){
+                      setExpandMenuItemIndex (() => isExpanded ? null : index);
+                    } else {
+                      handleSingleItemClick (item?.navPath, index);
+                    }
+                  }}
                 >
 
                   {/* Main Menu Prefix Icon, Text & Suffix Icon */}
@@ -85,49 +98,56 @@ const Sidebar = (props) => {
                       </div>
                     )
                   }
-                  <div className='menuItemAngleIcon'>
-                    {
-                      isExpanded 
-                        ? <FaAngleDown />
-                        : <FaAngleUp />
-                    }
-                  </div>
+                  {
+                    hasSubmenu && (
+                      <div className='menuItemAngleIcon'>
+                        {
+                          isExpanded 
+                            ? <FaAngleDown />
+                            : <FaAngleUp />
+                        }
+                      </div>
+                    )
+                  }
                 </div>
 
                 {/* SubMenu Container */}
-                <div className={`submenuContainer ${isExpanded ? 'Expand' : 'Shrink'}`}>
-                  {
+                {hasSubmenu && (
+                  <div className={`submenuContainer ${isExpanded ? 'Expand' : 'Shrink'}`}>
+                    {
 
-                    // Mapping the submenu items to display them in the sidebar under the menu item
-                    // By checking if the menu item is expanded
-                    isExpanded && item?.submenu.map ((submenuItem, subMenuIndex) => {
-                      return (
+                      // Mapping the submenu items to display them in the sidebar under the menu item
+                      // By checking if the menu item is expanded
+                      isExpanded && item?.submenu.map ((submenuItem, subMenuIndex) => {
+                        return (
 
                         // SubMenu
-                        <div 
-                          className={`submenuItemDiv ${expandSidebar ? 'Expand' : 'Shrink'} ${selectedSubmenuIndex === subMenuIndex ? 'Active' : 'InActive'}`}
-                          key={subMenuIndex}
-                          onClick={() => handleSubmenuItemClick (submenuItem?.navPath, subMenuIndex)}
-                        >
+                          <div 
+                            className={`submenuItemDiv ${expandSidebar ? 'Expand' : 'Shrink'} ${selectedSubmenuIndex === subMenuIndex ? 'Active' : 'InActive'}`}
+                            key={subMenuIndex}
+                            onClick={() => handleSubmenuItemClick (submenuItem?.navPath, subMenuIndex)}
+                          >
 
-                          {/* SubMenu Icon and Text */}
-                          <div className='submenuItemIcon'>
-                            <submenuItem.icon className='submenuIcon' />
+                            {/* SubMenu Icon and Text */}
+                            <div className='submenuItemIcon'>
+                              <submenuItem.icon className='submenuIcon' />
+                            </div>
+                            {
+                              expandSidebar && (
+                                <div 
+                                  className='submenuItemText'
+                                >
+                                  {submenuItem?.text}
+                                </div>
+                              )
+                            }
                           </div>
-                          {
-                            expandSidebar && (
-                              <div 
-                                className='submenuItemText'
-                              >
-                                {submenuItem?.text}
-                              </div>
-                            )
-                          }
-                        </div>
-                      );
-                    })
-                  }
-                </div>
+                        );
+                      })
+                    }
+                  </div>
+                )
+                }
               </div>
             );
           })
