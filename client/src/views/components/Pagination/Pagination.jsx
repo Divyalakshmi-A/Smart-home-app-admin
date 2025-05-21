@@ -8,7 +8,33 @@ import './pagination.scss';
  * @param {number} perPageCount - Per page how many records to show
  * @param {number} currentPage - Current page number
  * @param {Function} onPageChange - Function to handle page changes
- * @returns {Component} - Pagination
+ * @returns {Component} - 
+ * 
+ * 
+ * @example
+ * import React, { useState } from 'react';
+   import Pagination from '../../../components/Pagination/Pagination';
+  
+   const App = () => {
+   const [currentPage, setCurrentPage] = useState(1);
+   const perPage = 5;
+  
+    // Mock total count for demo purposes
+    const totalCount = 50;
+  
+    return (
+      <div>
+        <h1>Review Page</h1>
+        <Pagination
+          totalCount={totalCount}
+          perPageCount={perPage}
+          currentPage={currentPage}
+          onPageChange={setCurrentPage}
+        />
+      </div>
+    );
+  };
+  export default App;
  */
 const Pagination = ({totalCount, perPageCount, currentPage, onPageChange}) => {
   /**
@@ -24,25 +50,27 @@ const Pagination = ({totalCount, perPageCount, currentPage, onPageChange}) => {
     // Create an array of page numbers
     const pages = [];
 
-    // Number of pages to show on each side
+    // Number of pages show  on the pagination container
     const visibleRange = 3;
 
-    // Calculate the start and end page and Math.floor is used to round down
-    const sideCount = Math.floor (visibleRange / 2);
-  
     /**
-     * Calculate the start and end page
-     * By checking if the current page is near the start or end
-     * Math.max is used to return the largest value
-     * Math.min is used to return the smallest value
+     * Calculate the number of pages to show on each side of the current page.
+     * This determines how many page numbers appear around the current page.
+     */
+    const sideCount = Math.floor (visibleRange / 2);
+
+    /**
+     * Set the initial start and end page range.
+     * Ensures we don’t show numbers less than 2 (page 1 is always shown).
+     * Ensures we don’t go beyond totalPages - 1 (last page is always shown).
      */
     let startPage = Math.max (2, currentPage - sideCount);
     let endPage = Math.min (totalPages - 1, currentPage + sideCount);
-  
+
     /**
-     * Determine start and end page range for visible page numbers
-     * Near the beginning: show pages from 2 to a visible range
-     * Near the end: show pages from totalPages - visibleRange to totalPages - 1 
+     * Adjust the range based on the current page's position.
+     * Near the start: Display the first `visibleRange` pages after page 1.
+     * Near the end: Display the last `visibleRange` pages before the last page.
      */
     if (currentPage <= sideCount + 2) {
       startPage = 2;
@@ -59,7 +87,7 @@ const Pagination = ({totalCount, perPageCount, currentPage, onPageChange}) => {
     if (startPage > 2 && currentPage >= totalPages-2) {
       pages.push (1);
       pages.push ('...');
-    } else if (currentPage >= 0 && currentPage <= maxVisiblePages) pages.push (1);
+    } else if (currentPage >= 0 && currentPage < maxVisiblePages) pages.push (1);
     
     // Push the visible middle range of pages
     for (let i = startPage;i <= endPage;i++) {
@@ -94,7 +122,7 @@ const Pagination = ({totalCount, perPageCount, currentPage, onPageChange}) => {
   return (
     <div className='pagination'>
       {/* Disabled button if the current page is 1 */}
-      <button disabled={currentPage === 1} onClick={handlePrevious}>
+      <button className='nav-button' disabled={currentPage === 1} onClick={handlePrevious}>
         &lt; Previous
       </button>
       {/*
@@ -107,7 +135,7 @@ const Pagination = ({totalCount, perPageCount, currentPage, onPageChange}) => {
       ) : (
         <button
           key={page}
-          className={currentPage === page ? 'active' : ''}
+          className= {`nav-button ${page === currentPage ? 'active' : ''}`}
           onClick={() => onPageChange (page)}
         >
           {page}
@@ -116,7 +144,7 @@ const Pagination = ({totalCount, perPageCount, currentPage, onPageChange}) => {
       )}
 
       {/* Disabled button if the current page is the last page */}
-      <button disabled={currentPage === totalPages} onClick={handleNext}>
+      <button className='nav-button' disabled={currentPage === totalPages} onClick={handleNext}>
         Next &gt;
       </button>
     </div>

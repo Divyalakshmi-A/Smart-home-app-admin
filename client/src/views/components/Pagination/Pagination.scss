@@ -12,7 +12,7 @@
   width: fit-content;
   box-shadow: $shadowColor;
 
-  button {
+  .nav-button {
     padding: 6px 12px;
     border: 0px solid $secondaryColor;
     background: $primaryColor;
@@ -29,30 +29,30 @@
       background: $primaryColor;
       font-weight: $fontWeightBold;
       border: 0.5px solid $tertiaryColor;
-      border-radius: 0px;
       border-color: $secondaryColor;
+      border-radius: 0px;
     }
   }
 }
 
-@media screen and (max-width: 900px) {
+@media screen and (max-width: $max-width) {
   .pagination {
     gap: 4px;
 
-    button {
+    .nav-button {
       padding: 4px 9px;
       font-size: 0.85rem;
     }
   }
 }
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: $min-width) {
   .pagination {
     flex-wrap: wrap;
     justify-content: center;
     gap: 4px;
 
-    button {
+    .nav-button {
       padding: 3px 6px;
       font-size: 0.75rem;
     }

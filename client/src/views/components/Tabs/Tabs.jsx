@@ -7,9 +7,36 @@ import './Tabs.scss';
 /**
  * Tabs component
  * @param {Array<string>} tabs - Array of tabs
- * @param {defaultTab} defaultTab - Default tab
- * @param {onTabChange} onTabChange - Function to handle tab change
+ * @param {string} defaultTab - Default tab
+ * @param {Function} onTabChange - Function to handle tab change
  * @returns {Component} - Tabs
+ * 
+ * 
+ * @example
+ * import React, { useState } from 'react';
+   import Tabs from '../../../components/Tabs/Tabs';
+ 
+ const Review = () => {
+   const [activeTab, setActiveTab] = useState('Pending');
+   const [currentPage, setCurrentPage] = useState(1);
+   const [perPage, setPerPage] = useState(5);
+ 
+   return (
+     <div className="review-page">
+       <h1>Review Page</h1>
+ 
+       <Tabs
+         tabs={['Pending', 'Reviewed']}
+         defaultTab="Pending"
+         onTabChange={(tab) => {
+           setActiveTab(tab);
+           setCurrentPage(1); // Reset to first page on tab change
+         }}
+       />
+ 
+    );
+  };
+  export default Review;
  */
 const Tabs = ({tabs, defaultTab, onTabChange}) => {
   // Active tab state variable 
