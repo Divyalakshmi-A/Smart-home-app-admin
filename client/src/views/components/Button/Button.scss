@@ -19,20 +19,20 @@
   gap: 6px;
   transition: all 0.3s;
 
-&.Small {
-  min-width: 80px;
-  max-width: 100px;
-}
+  &.Small {
+    min-width: 80px;
+    max-width: 100px;
+  }
 
-&.Medium {
-  min-width: 120px;
-  max-width: 150px;
-}
+  &.Medium {
+    min-width: 120px;
+    max-width: 150px;
+  }
 
-&.Large {
-  min-width: 160px;
-  max-width: 200px;
-}
+  &.Large {
+    min-width: 160px;
+    max-width: 200px;
+  }
 
 
   &.enabled {
@@ -130,7 +130,7 @@
   }
 
   .checkbox-label {
-    font-size: 14px;
+    font-size: 0.875rem;
     color: $secondaryColor;
   }
 }
@@ -224,6 +224,6 @@ input[type='checkbox']:checked + .slider::before {
 }
 
 .toggle-label {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: $secondaryColor;
 }
