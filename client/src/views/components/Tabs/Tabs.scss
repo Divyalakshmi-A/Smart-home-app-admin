@@ -8,23 +8,23 @@
 
   .tab-item {
     padding: 0.5rem 1rem;
-    font-size: 0.9rem;
+    font-size: 12px;
     font-weight: 500;
     background: none;
     border: none;
     border-bottom: 2px solid transparent;
-    color: #6b7280; // gray-500
+    color: #aaa; 
     cursor: pointer;
     transition: all 0.2s ease-in-out;
 
     &:hover {
-      color: #111827; // gray-900
+      color: #aaa; 
     }
 
     &.active {
       color: #000;
       font-weight: 500;
-      border-bottom-color: #000; // black underline
+      border-bottom-color: #000; 
     }
   }
 }
