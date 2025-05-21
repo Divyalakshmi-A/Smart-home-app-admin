@@ -34,7 +34,6 @@
     max-width: 200px;
   }
 
-
   &.enabled {
     cursor: pointer;
   }
@@ -130,7 +129,7 @@
   }
 
   .checkbox-label {
-    font-size: 0.875rem;
+    font-size: $normalFontSize;
     color: $secondaryColor;
   }
 }
@@ -224,6 +223,6 @@ input[type='checkbox']:checked + .slider::before {
 }
 
 .toggle-label {
-  font-size: 0.75rem;
+  font-size: $normalFontSize;
   color: $secondaryColor;
 }
