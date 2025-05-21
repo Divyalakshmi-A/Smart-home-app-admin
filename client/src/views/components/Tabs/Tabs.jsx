@@ -6,10 +6,10 @@ import './Tabs.scss';
 
 /**
  * Tabs component
- * @param {tabs} tabs - Array of tabs
+ * @param {Array<string>} tabs - Array of tabs
  * @param {defaultTab} defaultTab - Default tab
  * @param {onTabChange} onTabChange - Function to handle tab change
- * @returns 
+ * @returns {Component} - Tabs
  */
 const Tabs = ({tabs, defaultTab, onTabChange}) => {
   // Active tab state variable 
@@ -45,13 +45,8 @@ const Tabs = ({tabs, defaultTab, onTabChange}) => {
 Tabs.propTypes = {
   'tabs':PropTypes.arrayOf (PropTypes.string).isRequired,
   'defaultTab':PropTypes.string,
-  'onTabChange':PropTypes.func
+  'onTabChange':PropTypes.func.isRequired
 };
 
-// Default props for the Tabs component
-Tabs.defaultProps = {
-  'defaultTab':'',
-  'onTabChange':null
-};
 
 export default Tabs;

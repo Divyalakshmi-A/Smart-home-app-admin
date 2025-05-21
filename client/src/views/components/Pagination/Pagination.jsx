@@ -4,10 +4,10 @@ import './pagination.scss';
 
 /**
  * Pagination component
- * @param {totalCount} totalCount - Total number of records
- * @param {perPageCount} perPageCount - Per page how many records to show
- * @param {currentPage} currentPage - Current page number
- * @param {onPageChange} onPageChange - Function to handle page changes
+ * @param {number} totalCount - Total number of records
+ * @param {number} perPageCount - Per page how many records to show
+ * @param {number} currentPage - Current page number
+ * @param {Function} onPageChange - Function to handle page changes
  * @returns {Component} - Pagination
  */
 const Pagination = ({totalCount, perPageCount, currentPage, onPageChange}) => {
@@ -55,13 +55,11 @@ const Pagination = ({totalCount, perPageCount, currentPage, onPageChange}) => {
     /**
      * Add the first page and ellipsis if we're far from the beginning
      * Always include the first page if we're in the first range
-     * else include the first page if we're in the last range
      */
     if (startPage > 2 && currentPage >= totalPages-2) {
       pages.push (1);
       pages.push ('...');
     } else if (currentPage >= 0 && currentPage <= maxVisiblePages) pages.push (1);
-    
     
     // Push the visible middle range of pages
     for (let i = startPage;i <= endPage;i++) {
@@ -77,10 +75,9 @@ const Pagination = ({totalCount, perPageCount, currentPage, onPageChange}) => {
     return pages;
   };
   
-
   /**
    * Function to handle when previous button is clicked
-   * If the current page is greater than 1, onPageChange is called 
+   * If the current page is greater than 1, then call the onPageChange function 
    */ 
   const handlePrevious = () => {
     if (currentPage > 1) onPageChange (currentPage - 1);
@@ -88,7 +85,7 @@ const Pagination = ({totalCount, perPageCount, currentPage, onPageChange}) => {
 
   /**
    * Function to handle when next button is clicked
-   * If the current page is less than the total number of pages, onPageChange is called
+   * If the current page is less than the total number of pages, then call the onPageChange function
    */
   const handleNext = () => {
     if (currentPage < totalPages) onPageChange (currentPage + 1);
@@ -106,7 +103,7 @@ const Pagination = ({totalCount, perPageCount, currentPage, onPageChange}) => {
         If the page number is a number, it's a button
       */}
       {generatePages ().map ((page, index) => page === '...' ? (
-        <span key={`ellipsis-${index}`} style={{'padding':'0 8px'}}>...</span>
+        <span key={`ellipsis-${index}`} style={{'padding':'0 8px'}}>{page}</span>
       ) : (
         <button
           key={page}

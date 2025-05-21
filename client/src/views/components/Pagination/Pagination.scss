@@ -2,7 +2,7 @@
 
 .pagination {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-end; 
   align-items: center;
   gap: 6px;
   padding: 5px;
@@ -10,7 +10,7 @@
   border-radius: 10px;
   margin: 20px 0 20px auto;
   width: fit-content;
-  box-shadow: 0px 3px 5px -1px rgba(0, 0, 0, 0.25);
+  box-shadow: $shadowColor;
 
   button {
     padding: 6px 12px;
@@ -35,18 +35,7 @@
   }
 }
 
-@media screen and (min-width: 901px) and (max-width: 1200px) {
-  .pagination {
-    gap: 5px;
-
-    button {
-      padding: 5px 10px;
-      font-size: 0.9rem;
-    }
-  }
-}
-
-@media screen and (min-width: 701px) and (max-width: 900px) {
+@media screen and (max-width: 900px) {
   .pagination {
     gap: 4px;
 
@@ -57,18 +46,7 @@
   }
 }
 
-@media screen and (min-width: 481px) and (max-width: 700px) {
-  .pagination {
-    gap: 4px;
-
-    button {
-      padding: 3px 8px;
-      font-size: 0.8rem;
-    }
-  }
-}
-
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 600px) {
   .pagination {
     flex-wrap: wrap;
     justify-content: center;
