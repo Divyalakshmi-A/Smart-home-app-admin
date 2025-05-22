@@ -21,13 +21,13 @@
 
     &::placeholder {
       font-size: $smallFontSize;
-      color: $tertiaryColor;
+      color: $quaternaryColor;
       font-weight: $fontWeightMedium;
     }
   }
 
   .__icon {
-    color: $tertiaryColor;
+    color: $quaternaryColor;
     font-size: $mediumFontSize;
   }
 
@@ -36,7 +36,7 @@
     border: none;
     cursor: pointer;
     font-size: $mediumFontSize;
-    color: $tertiaryColor;
+    color: $quaternaryColor;
   }
   
   // Media Queries

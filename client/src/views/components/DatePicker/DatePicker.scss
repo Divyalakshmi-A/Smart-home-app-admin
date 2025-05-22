@@ -22,7 +22,7 @@
     background: $primaryColor;
 
     &:focus-within {
-      border: 2px solid $tertiaryColor;
+      border: 2px solid $quaternaryColor;
     }
 
     svg {
@@ -61,7 +61,7 @@
       color: $primaryColor;
 
       &:hover {
-        color: $tertiaryColor;
+        color: $quaternaryColor;
       }
     }
 
@@ -75,7 +75,7 @@
     top: 64px;
     left: 0;
     background: $primaryColor;
-    border: 1px solid $tertiaryColor;
+    border: 1px solid $quaternaryColor;
     border-radius: 12px;
     box-shadow: 0 4px 10px #ebebeb;
     padding: 0;
@@ -108,7 +108,7 @@
 
       .day-labels {
         font-weight: $fontWeightBold;
-        color: $tertiaryColor;
+        color: $quaternaryColor;
         margin-bottom: 4px;
       }
 
@@ -120,17 +120,17 @@
         color: $secondaryColor;
 
         &.selected {
-          background-color: $secondaryColor;
+          background-color: $quaternaryColor;
           color: $primaryColor;
         }
 
         &.today {
-          background-color: $tertiaryColor;
+          background-color: $quaternaryColor;
           color: $secondaryColor;
         }
 
         &:hover {
-          background-color: $tertiaryColor;
+          background-color: $quaternaryColor;
           color: $primaryColor;
         }
       }
@@ -153,7 +153,7 @@
           cursor: pointer;
 
           &:hover {
-            background-color: $tertiaryColor;
+            background-color: $quaternaryColor;
             color: $primaryColor;
             border-radius: 4px;
           }
@@ -179,7 +179,7 @@
             }
 
             &:hover {
-              background-color: $tertiaryColor;
+              background-color: $quaternaryColor;
               color: $primaryColor;
             }
           }
@@ -211,7 +211,7 @@
           }
 
           &:hover {
-            background-color: $tertiaryColor;
+            background-color: $quaternaryColor;
             color: $primaryColor;
           }
         }
