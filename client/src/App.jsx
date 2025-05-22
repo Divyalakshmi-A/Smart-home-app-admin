@@ -9,7 +9,6 @@ import Bookings from './views/pages/Admin/Reports/Bookings/Bookings.jsx';
 import User from './views/pages/Admin/Reports/User/User.jsx';
 import Settings from './views/pages/Admin/Settings/Settings.jsx';
 
- 
 import RouteAuth from './views/pages/Admin/RouteAuth.jsx';
 
 import './App.css';
