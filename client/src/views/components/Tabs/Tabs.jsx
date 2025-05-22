@@ -18,22 +18,22 @@ import './Tabs.scss';
  
  const Review = () => {
    const [activeTab, setActiveTab] = useState('Pending');
-   const [currentPage, setCurrentPage] = useState(1);
-   const [perPage, setPerPage] = useState(5);
  
    return (
      <div className="review-page">
        <h1>Review Page</h1>
- 
        <Tabs
          tabs={['Pending', 'Reviewed']}
          defaultTab="Pending"
          onTabChange={(tab) => {
            setActiveTab(tab);
-           setCurrentPage(1); // Reset to first page on tab change
          }}
        />
- 
+      // Display content based on active tab 
+      <div className="tab-content">
+        {activeTab === 'Pending' && <p>Showing all pending reviews...</p>}
+        {activeTab === 'Reviewed' && <p>Showing all reviewed submissions...</p>}
+      </div>
     );
   };
   export default Review;

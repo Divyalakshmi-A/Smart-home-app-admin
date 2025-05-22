@@ -1,7 +1,5 @@
 @use '@/views/components/Theme/variables' as *;
 
-
-
 @mixin container {
   background-color: $primaryColor;
   padding: 1.5rem;

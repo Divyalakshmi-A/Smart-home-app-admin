@@ -35,7 +35,7 @@
   }
 }
 
-@media screen and (max-width: $max-width) {
+@media screen and (max-width: $tab-max-width) {
   .pagination {
     gap: 4px;
 
@@ -46,7 +46,7 @@
   }
 }
 
-@media screen and (max-width: $min-width) {
+@media screen and (max-width: $mobile-max-width) {
   .pagination {
     flex-wrap: wrap;
     justify-content: center;
