@@ -1,0 +1,86 @@
+@use '@/views/components/Theme/variables' as *;
+
+@mixin container {
+  background-color: $primaryColor;
+  padding: 1.5rem;
+  border: 1px solid $tertiaryColor;
+  box-shadow: $shadowColor;
+}
+
+/**
+ * Table Container
+ * Used to wrap tables
+ */
+@mixin table-container {
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: auto;
+  background-color: $primaryColor;
+  border-radius: 10px;
+}
+
+/**
+ * Custom Table
+ * Used to style tables row, column and header 
+ */
+@mixin custom-table {
+  max-width: 2000px;
+  height: auto;
+  border-collapse: separate;
+  border-spacing: 0 ;
+  text-align: left;
+                                                          
+  thead {
+    background-color: $secondaryColor;
+
+    th {
+      padding: 20px 16px;
+      font-weight: $fontWeightBold;
+      color: $primaryColor;
+      background-color: $secondaryColor;
+
+
+      &:first-child {
+        border-top-left-radius: $border-top-left-radius;
+        border-bottom-left-radius: $border-bottom-left-radius;
+      }
+
+      &:last-child {
+        border-top-right-radius: $border-top-right-radius;
+        border-bottom-right-radius: $border-bottom-right-radius;
+        text-align: right;
+        padding-right: 24px;
+      }
+    }
+  }
+ tbody tr {
+    border-top: 1px solid $primaryColor;
+
+    &:nth-child(even) {
+      background-color: $primaryColor;
+    }
+
+    &:nth-child(odd) {
+      background-color: $tertiaryColor;
+    }
+
+    td {
+      padding: 16px;
+      color: $secondaryColor;
+
+      &:first-child {
+        border-top-left-radius: $border-bottom-left-radius;
+        border-bottom-left-radius: $border-bottom-left-radius;
+      }
+
+      &:last-child {
+        border-top-right-radius: $border-top-right-radius;
+        border-bottom-right-radius: $border-bottom-right-radius;
+        padding-right: 24px;
+        text-align: right;
+      }
+    }
+  }
+}
