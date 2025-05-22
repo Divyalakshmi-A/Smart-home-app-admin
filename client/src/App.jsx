@@ -42,7 +42,6 @@ const App = () => {
               <Route path='/reports/bookings' element={<Bookings />}/>
               <Route path='/reports/user' element={<User />}/>
               <Route path='/settings' element={<Settings />} />
-              {/* <Route path='/settings' element={<Settings />} /> */}
             </Route>
 
           </Route>
