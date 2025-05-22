@@ -1,4 +1,4 @@
-import './settings.scss';
+import './Settings.scss';
 
 const Settings = () => {
 

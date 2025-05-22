@@ -128,7 +128,10 @@ const Sidebar = (props) => {
                             key={subMenuIndex}
                             onClick={() => handleSubmenuItemClick (submenuItem?.navPath, subMenuIndex)}
                           >
-
+                            {/* SubMenu Icon and Text */}
+                            <div className='submenuItemIcon'>
+                              <submenuItem.icon className='submenu-icon' />
+                            </div>
                             {
                               expandSidebar && (
                                 <div 
