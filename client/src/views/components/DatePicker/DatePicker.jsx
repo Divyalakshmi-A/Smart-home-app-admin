@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import './DatePicker.scss';
 import {FaCalendarAlt} from 'react-icons/fa';
 
@@ -17,37 +17,82 @@ const months = [
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
 ];
 
-
-// Custom Date picker component
+/**
+ * CustomDatePicker Component
+ *
+ * A custom date picker that allows users to select a date from a calendar UI.
+ * @component
+ *
+ * @param {Object} props - Component props
+ * @param {function(Date):void} props.onChange - Callback function invoked with the selected date
+ * @returns {JSX.Element} The rendered CustomDatePicker component
+ */
 const CustomDatePicker = ({onChange}) => {
   const today = new Date ();
+
+  const currentYear = today.getFullYear ();
+
+  // Dynamic year range from 1900 to 50 years in the future
+  const years = getYears (1900, currentYear + 50);
+
+  /**
+   * Determine the default starting index for the visible year grid.
+   * Ensures the current year appears in the first visible batch.
+   * State to track the current index of the visible years.
+   */
+  const defaultYearIndex = Math.max (years.indexOf (currentYear), -3, 0);
+
   const [selectedDate, setSelectedDate] = useState (null);
   const [isCalendarOpen, setIsCalendarOpen] = useState (false);
   const [isMonthYearView, setIsMonthYearView] = useState (false);
 
   const [selectedYear, setSelectedYear] = useState (today.getFullYear ());
   const [selectedMonth, setSelectedMonth] = useState (today.getMonth ());
-
-  // Dynamic year range from 1900 to 50 years in the future
-  const currentYear = today.getFullYear ();
-  const years = getYears (1900, currentYear + 50);
-
-  const defaultYearIndex = Math.max (years.indexOf (currentYear), -3, 0);
   const [yearIndex, setYearIndex] = useState (defaultYearIndex);
+
+  const calendarRef = useRef (null);
+  
+  /**
+   * Handles clicks outside the calendar component.
+   * Closes the calendar and the month/year view if the click is outside the referenced element.
+   *
+   * @param {MouseEvent} event - The mouse event triggered by the click.
+   */
+  const handleClickOutside = (event) => {
+    if (calendarRef.current && !calendarRef.current.contains (event.target)) {
+      setIsCalendarOpen (false);
+      setIsMonthYearView (false);
+    }
+  };
+
+  // Close on outside click
+  useEffect (() => {
+    document.addEventListener ('mousedown', handleClickOutside);
+    return () => document.removeEventListener ('mousedown', handleClickOutside);
+  }, []);
+
+  // Extract 8 visible years starting from the current index for horizontal display.
   const visibleYears = years.slice (yearIndex, yearIndex + 8);
 
+  /**
+   * Returns the number of days in a given month of a specific year.
+   *
+   * @param {number} year - The full year (e.g., 2025).
+   * @param {number} month - The month index (0 for January, 11 for December).
+   * @returns {number} The total number of days in the specified month.
+   */
   const daysInMonth = (year, month) => new Date (year, month + 1, 0).getDate ();
   const firstDay = new Date (selectedYear, selectedMonth, 1).getDay ();
   const totalDays = daysInMonth (selectedYear, selectedMonth);
-
   
-  // Build calender grid with empty adn filled day slots.
+  // Build calendar grid with empty and filled day slots.
   const calendarDays = [];
   for (let i = 0;i < firstDay;i++) calendarDays.push (null);
   for (let i = 1;i <= totalDays;i++) calendarDays.push (i);
 
   /**
    * Format the selected date to a readable format
+   * "Month Day, Year" (e.g., "May 21, 2025").
    * @returns {string}
    */
   const formatDisplayDate = () => {
@@ -56,7 +101,10 @@ const CustomDatePicker = ({onChange}) => {
     return selectedDate.toLocaleDateString ('en-US', options);
   };
 
-  // Handle date selection from calender and return the selected date format.
+  /**
+   * Handles the selection of a day in the calendar.
+   * @param {number} day - The day of the month that was clicked (1-31).
+   */
   const handleDayClick = (day) => {
     const date = new Date (selectedYear, selectedMonth, day);
     setSelectedDate (date);
@@ -66,18 +114,24 @@ const CustomDatePicker = ({onChange}) => {
 
   /**
    * Check if the given day is today
-   * @param {number} day 
+   * @param {number} date
    * @returns {boolean}
    */
-  const isToday = (day) => day === today.getDate ()
+  const isToday = (date) => date === today.getDate ()
     && selectedMonth === today.getMonth ()
     && selectedYear === today.getFullYear ();
 
     
   /**
-   * Check if the given day is today
-   * @param {number} day 
-   * @returns {boolean}
+   * Handle navigation between months in the calendar.
+   *
+   * @param {number} direction - The direction to move in the calendar:
+   *   -1 for previous month, +1 for next month.
+   *
+   * This function adjusts the selected month and year appropriately.
+   * If the new month goes below 0 (January), it wraps to December and decrements the year.
+   * If the new month exceeds 11 (December), it wraps to January and increments the year.
+   * The updated month and year are then saved to state.
    */
   const handleMonthChange = (direction) => {
     let newMonth = selectedMonth + direction;
@@ -96,31 +150,56 @@ const CustomDatePicker = ({onChange}) => {
   };
 
   return (
-    <div className='custom-datepicker'>
-      <label>Date Picker</label>
-      {/* Input field that opens the calendar */}
+    <div className='custom-datepicker' ref={calendarRef}>
+      <label className='custom-datepicker__label'>Date Picker</label>
+      {/* 
+        Date display input field with calendar icon.
+        - Displays the selected date in a readable format (e.g., "May 21, 2025").
+        - Opens or closes the calendar popup when clicked.
+        - Input is read-only; users select the date from the calendar UI.
+      */}
       <div className='input-wrapper' onClick={() => setIsCalendarOpen (!isCalendarOpen)}>
         <FaCalendarAlt />
         <input type='text' readOnly value={formatDisplayDate ()} placeholder='Select Date' />
       </div>
 
-      {/* Input field that opens the calendar */}
+      {/* 
+        Calendar popup UI (visible when isCalendarOpen is true)
+        - Displays the calendar view for selecting a day.
+        - Header includes:
+          - Previous month button (‹) to go back one month.
+          - Month-Year label (e.g., "May 2025"), which when clicked switches to the month/year selection view.
+          - Next month button (›) to go forward one month.
+      */}
       {isCalendarOpen && (
         <div className='calendar-popup'>
           {!isMonthYearView ? (
             <div className='calendar-view'>
+              {/* 
+                Calendar Header Navigation
+
+                - Left arrow (‹): Calls `handleMonthChange(-1)` to move to the previous month.
+                - Right arrow (›): Calls `handleMonthChange(1)` to move to the next month.
+                - Center text (e.g., "May 2025") displays the current month and year,
+                  and toggles to the month/year selection view when clicked.
+              */}
               <div className='calendar-header black-header'>
-                <button onClick={() => handleMonthChange (-1)}>‹</button>
-                <div onClick={() => setIsMonthYearView (true)}>
+                
+                <button className = 'calendar-header__arrow-button'onClick={() => handleMonthChange (-1)}>‹</button>
+                <div className='__label' onClick={() => setIsMonthYearView (true)}>
                   {new Date (selectedYear, selectedMonth).toLocaleDateString ('en-US', {
                     'year':'numeric',
                     'month':'long'
                   })}
                 </div>
-                <button onClick={() => handleMonthChange (1)}>›</button>
+                <button className='calendar-header__arrow-button' onClick={() => handleMonthChange (1)}>›</button>
               </div>
 
-              {/* Input field that opens the calendar */}
+              {/* 
+                Day labels row for the calendar grid
+                - Displays abbreviated names of the weekdays: Sunday through Saturday.
+                - These labels appear at the top of the calendar to align with the dates below.
+              */}
               <div className='day-labels'>
                 {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map ((d) => (
                   <div key={d}>{d}</div>
@@ -148,9 +227,15 @@ const CustomDatePicker = ({onChange}) => {
               </div>
             </div>
           ) : (
+          /**
+           * Month-Year Selection View
+            - Displays a grid of selectable years (8 at a time).
+            - Left and right arrows allow horizontal navigation through available years.
+            - Clicking on a year sets it as the selected year.
+           */
             <div className='month-year-view'>
               <div className='year-navigation'>
-                <button onClick={() => setYearIndex (Math.max (yearIndex - 1, 0))}>‹</button>
+                <button className='year-navigation__year-selection-arrow-btn' onClick={() => setYearIndex (Math.max (yearIndex - 1, 0))}>‹</button>
                 <div className='years-grid'>
                   {visibleYears.map ((year) => (
                     <div
@@ -164,7 +249,7 @@ const CustomDatePicker = ({onChange}) => {
                     </div>
                   ))}
                 </div>
-                <button
+                <button className='year-navigation__year-selection-arrow-btn'
                   onClick={() => setYearIndex (Math.min (yearIndex + 1, years.length - 8))
                   }
                 >
@@ -172,9 +257,10 @@ const CustomDatePicker = ({onChange}) => {
                 </button>
               </div>
 
-              <hr className='separator' />
+              <hr className='separator'/>
 
               <div className='months-grid'>
+                {/* Iterate over the months array and render each month as a selectable cell */}
                 {months.map ((month, index) => (
                   <div
                     key={month}

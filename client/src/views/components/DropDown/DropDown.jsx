@@ -36,14 +36,21 @@ const Dropdown = ({options, value, onChange, placeholder = 'Select...'}) => {
     );
   }, [search, options]);
 
+  /**
+   * Handles clicks outside the dropdown component.
+   * Closes the dropdown and clears the search input if the click occurs outside the referenced dropdown element.
+   *
+   * @param {MouseEvent} event - The mouse event triggered by the user's click.
+   */
+  const handleClickOutside = (event) => {
+    if (dropdownRef.current && !dropdownRef.current.contains (event.target)) {
+      setIsOpen (false);
+      setSearch ('');
+    }
+  };
+
   // Close dropdown when clicking outside the component
   useEffect (() => {
-    const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains (event.target)) {
-        setIsOpen (false);
-        setSearch ('');
-      }
-    };
     document.addEventListener ('mousedown', handleClickOutside);
     return () => document.removeEventListener ('mousedown', handleClickOutside);
   }, []);
@@ -51,7 +58,12 @@ const Dropdown = ({options, value, onChange, placeholder = 'Select...'}) => {
   // Get currently selected options
   const selectedOption = options.find (opt => opt.value === value);
 
-  // Handle selection of a dropdown option
+  /**
+   * Handles selection of a dropdown option.
+   * Updates the selected value, closes the dropdown, and resets the search input.
+   *
+   * @param {string | number} value - The value of the selected dropdown option.
+   */
   const handleSelect = (value) => {
     onChange (value);
     setIsOpen (false);

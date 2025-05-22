@@ -1,5 +1,7 @@
+ 
 import PropTypes from 'prop-types';
 import './SearchBar.scss';
+import {useEffect, useState} from 'react';
 
 
 /**
@@ -21,6 +23,7 @@ import './SearchBar.scss';
  * @returns {JSX.Element} Rendered search bar component
  */
 const SearchBar = ({
+  ondata,
   value,
   onChange,
   onClear,
@@ -31,6 +34,20 @@ const SearchBar = ({
   height,
   fontSize
 }) => {
+  const [query, setQuery] = useState (value || '');
+
+  useEffect (() => {
+    if(ondata) ondata (query);
+  }, [query, ondata]);
+
+
+  // Handle input change and update internal state
+  const handleInputChange = (e) => {
+    const val = e.target.value;
+    setQuery (val);
+    if (onChange) onChange (e);
+  };
+
   const customStyle = {width, height, fontSize};
 
   return (
@@ -38,9 +55,9 @@ const SearchBar = ({
       {icon && <span className='__icon'>{icon}</span>}
       <input
         type='text'
-        className='searchBar-input'
+        className='__input'
         value={value}
-        onChange={onChange}
+        onChange={handleInputChange}
         placeholder={placeholder}
       />
       {showClear && value && (
@@ -55,6 +72,7 @@ const SearchBar = ({
 SearchBar.propTypes = {
   'value':PropTypes.string.isRequired,
   'onChange':PropTypes.func.isRequired,
+  'onData':PropTypes.func.isRequired,
   'onClear':PropTypes.func,
   'placeholder':PropTypes.string,
   'icon':PropTypes.element,
@@ -69,7 +87,10 @@ SearchBar.defaultProps = {
   'showClear':false,
   'width':'100%',
   'height':'40px',
-  'fontSize':'1rem'
+  'fontSize':'1rem',
+  'onData':(value) => {
+    return value;
+  }
 };
 
 export default SearchBar;
