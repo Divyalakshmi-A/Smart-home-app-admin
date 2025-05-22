@@ -1,0 +1,60 @@
+@use '@/views/components/Theme/variables' as *;
+
+.pagination {
+  display: flex;
+  justify-content: flex-end; 
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid $tertiaryColor;
+  border-radius: 10px;
+  margin: 20px 0 20px auto;
+  width: fit-content;
+  box-shadow: $shadowColor;
+
+  .nav-button {
+    padding: 6px 12px;
+    border: 0px solid $secondaryColor;
+    background: $primaryColor;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: $normalFontSize;
+
+    &:disabled {
+      color: $tertiaryColor;
+      cursor: not-allowed;
+    }
+
+    &.active {
+      background: $primaryColor;
+      font-weight: $fontWeightBold;
+      border: 0.5px solid $tertiaryColor;
+      border-color: $secondaryColor;
+      border-radius: 0px;
+    }
+  }
+}
+
+@media screen and (max-width: $tab-max-width) {
+  .pagination {
+    gap: 4px;
+
+    .nav-button {
+      padding: 4px 9px;
+      font-size: 0.85rem;
+    }
+  }
+}
+
+@media screen and (max-width: $mobile-max-width) {
+  .pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+
+    .nav-button {
+      padding: 3px 6px;
+      font-size: 0.75rem;
+    }
+  }
+}
