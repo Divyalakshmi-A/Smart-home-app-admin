@@ -7,7 +7,7 @@ import ApprovalRequest from './views/pages/Admin/ApprovalRequest/ApprovalRequest
 import Handyman from './views/pages/Admin/Reports/Handyman/Handyman.jsx';  
 import Bookings from './views/pages/Admin/Reports/Bookings/Bookings.jsx';
 import User from './views/pages/Admin/Reports/User/User.jsx';
-// import Settings from './views/pages/Admin/settings/settings.jsx';
+import Settings from './views/pages/Admin/Settings/Settings.jsx';
 
 import RouteAuth from './views/pages/Admin/RouteAuth.jsx';
 
@@ -41,6 +41,7 @@ const App = () => {
               <Route path='/reports/handyman' element={<Handyman />}/>
               <Route path='/reports/bookings' element={<Bookings />}/>
               <Route path='/reports/user' element={<User />}/>
+              <Route path='/settings' element={<Settings />} />
               {/* <Route path='/settings' element={<Settings />} /> */}
             </Route>
 
