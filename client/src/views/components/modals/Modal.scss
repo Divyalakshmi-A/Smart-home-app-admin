@@ -91,8 +91,36 @@
   }
 }
 
-/* Responsive: Small screens like 300px */
-@media (max-width: 320px) {
+/* Tablets: up to 900px */
+@media (max-width: #{$tab-max-width}) {
+  .popup-modal {
+    width: 60vw;
+    padding: 15px;
+  }
+
+  .popup-body {
+    font-size: $normalFontSize;
+  }
+
+  .popup-buttons {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .popup-buttons button {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .popup-close-icon {
+    top: 6px;
+    right: 10px;
+    font-size: $extraLargeFontSize;
+  }
+}
+
+/* Mobile: up to 600px */
+@media (max-width: #{$mobile-max-width}) {
   .popup-modal {
     width: 95vw;
     padding: 16px;
@@ -103,19 +131,17 @@
   }
 
   .popup-buttons {
-    flex-direction: row;
-    gap: 8px;
-    margin-top: 12px;
+    flex-direction: column;
+    gap: 10px;
   }
 
   .popup-buttons button {
     width: 100%;
-    max-width: 240px;
-    font-size: $normalFontSize;
+    max-width: 260px;
   }
 
   .popup-close-icon {
-    top: 4px;
+    top: 5px;
     right: 8px;
     font-size: $extraLargeFontSize;
   }
