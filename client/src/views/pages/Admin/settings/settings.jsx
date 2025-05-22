@@ -1,6 +1,6 @@
 import './settings.css';
 
-const SettingsPage = () => {
+const Settings = () => {
 
   return (
     <div className='settingsMainContainer'>
@@ -9,4 +9,4 @@ const SettingsPage = () => {
   );
 };
 
-export default SettingsPage;
+export default Settings;

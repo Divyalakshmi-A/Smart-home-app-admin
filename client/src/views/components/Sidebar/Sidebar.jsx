@@ -72,6 +72,7 @@ const Sidebar = (props) => {
             // By checking if the index is equal to the expanded menu item index
             const isExpanded = expandMenuItemIndex === index;
             const hasSubmenu = Array.isArray (item?.submenu) && item.submenu.length > 0;
+            
             return (
 
               // Main Menu
@@ -128,10 +129,6 @@ const Sidebar = (props) => {
                             onClick={() => handleSubmenuItemClick (submenuItem?.navPath, subMenuIndex)}
                           >
 
-                            {/* SubMenu Icon and Text */}
-                            <div className='submenuItemIcon'>
-                              <submenuItem.icon className='submenuIcon' />
-                            </div>
                             {
                               expandSidebar && (
                                 <div 
