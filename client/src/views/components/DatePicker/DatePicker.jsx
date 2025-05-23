@@ -121,7 +121,6 @@ const CustomDatePicker = ({onChange}) => {
     && selectedMonth === today.getMonth ()
     && selectedYear === today.getFullYear ();
 
-    
   /**
    * Handle navigation between months in the calendar.
    *
@@ -160,7 +159,7 @@ const CustomDatePicker = ({onChange}) => {
       */}
       <div className='input-wrapper' onClick={() => setIsCalendarOpen (!isCalendarOpen)}>
         <FaCalendarAlt />
-        <input type='text' readOnly value={formatDisplayDate ()} placeholder='Select Date' />
+        <input className='input-wrapper__input-box' type='text' readOnly value={formatDisplayDate ()} placeholder='Select Date' />
       </div>
 
       {/* 

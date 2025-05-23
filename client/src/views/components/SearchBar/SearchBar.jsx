@@ -1,4 +1,3 @@
- 
 import PropTypes from 'prop-types';
 import './SearchBar.scss';
 import {useEffect, useState} from 'react';
@@ -23,8 +22,8 @@ import {useEffect, useState} from 'react';
  * @returns {JSX.Element} Rendered search bar component
  */
 const SearchBar = ({
-  ondata,
   value,
+  onData,
   onChange,
   onClear,
   placeholder = 'Search...',
@@ -37,9 +36,8 @@ const SearchBar = ({
   const [query, setQuery] = useState (value || '');
 
   useEffect (() => {
-    if(ondata) ondata (query);
-  }, [query, ondata]);
-
+    if(onData) onData (query);
+  }, [query, onData]);
 
   // Handle input change and update internal state
   const handleInputChange = (e) => {

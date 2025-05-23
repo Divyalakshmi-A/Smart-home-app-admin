@@ -40,7 +40,7 @@
   }
   
   // Media Queries
-  @media (max-width: 600px) {
+  @media ($mobile-max-width) {
     .search-bar {
       min-width: 40%;
     }
@@ -54,7 +54,7 @@
     }
   }
 
-  @media (max-width: 900px) {
+  @media ($tab-max-width) {
     .search-bar {
       min-width: 20%;
     }
