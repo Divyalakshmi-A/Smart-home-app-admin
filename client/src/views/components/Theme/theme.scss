@@ -5,6 +5,10 @@
   padding: 1.5rem;
   border: 1px solid $tertiaryColor;
   box-shadow: $shadowColor;
+  border-top-left-radius: 15px;
+  border-bottom-left-radius: 15px;
+  border-top-right-radius: 15px;
+  border-bottom-right-radius: 15px;
 }
 
 /**

@@ -1,0 +1,98 @@
+@use '@/views/components/Theme/variables' as *;
+@import '../../../components/Theme/theme.scss';
+
+.settings-title {
+  font-size: $largeFontSize;
+  margin-left: 25px;
+  margin-top: 40px;
+  min-height: 40px;
+  max-height: 40px;
+}
+
+.settings-container {
+  display: flex;
+  flex-direction: row;
+  gap: 4rem;
+  padding: 2rem 3rem 0rem 0rem;
+
+}
+
+.settings-section {
+  @include container;
+  margin-top: 50px;
+  margin-left: -40px;
+  width: 250px;
+  max-height: 100px;
+  justify-content: center;
+  padding: 1rem;
+
+  &:hover {
+    transform: scale(1.03);
+    box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.12);
+  }
+   &__header {
+    display: flex;
+    align-items: center;  
+    gap: 0.5rem;         
+    margin-bottom: 0.0rem; 
+  }
+
+   &__icon {
+    font-size: 24px;       
+    color: $secondaryColor;
+    margin-bottom: 0;    
+  }
+
+  &__title {
+    font-size: $normalFontSize;
+    font-weight: $fontWeightMedium;
+    margin-bottom: 0.9rem;     
+  }
+
+  &__text  {
+    font-size: $smallFontSize;
+    color: $secondaryColor;
+    line-height: 1.5;
+    margin-top: 5px;
+    padding-left: 30px;
+    
+  }
+}
+
+  @media screen and (max-width: 600px) {
+      .settings-title {
+    font-size: $normalFontSize;
+    margin-left: 15px;
+    margin-top: 20px;
+  }
+
+  .settings-container {
+    flex-direction: column;
+    padding: 0rem;
+    gap: 0rem;
+    margin-left: -10px;
+    margin-right:50px;
+    margin-bottom: 10px;
+    padding: 1rem 0.5rem;
+
+  }
+
+  .settings-section {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    align-items: center;
+    text-align: center;
+     
+    &__header {
+      justify-content: center;
+    }
+
+    &__text {
+      padding-left: 0;
+    }
+  }
+}
+
+
+
