@@ -77,7 +77,7 @@
     background: $primaryColor;
     border: 1px solid $quaternaryColor;
     border-radius: 12px;
-    box-shadow: 0 4px 10px #ebebeb;
+    box-shadow: $shadowColor;
     padding: 0;
     z-index: 999;
     width: 100%;
