@@ -1,0 +1,221 @@
+@use '@/views/components/Theme/variables' as *;
+
+.custom-datepicker {
+  font-family: $fontFamily;
+  position: relative;
+  width: 250px;
+
+  &__label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: $primaryFontWeight;
+    color: $primaryColorOne;
+  }
+
+  .input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid $primaryColorOne;
+    padding: 8px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    background: $primaryColorTwo;
+
+    &:focus-within {
+      border: 2px solid $secondaryColorTwo;
+    }
+
+    svg {
+      margin-right: 8px;
+      color: $primaryColorOne;
+    }
+
+    &__input-box {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: $mediumFontsize;
+      color: $primaryColorOne;
+      background: transparent;
+
+      &::placeholder {
+        color: $primaryColorOne;
+        font-size: $smallFontSize;
+        font-weight: 400;
+      }
+    }
+  }
+
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    padding: 0.5rem;
+
+    &__arrow-button {
+      background: none;
+      border: none;
+      font-size: $mediumFontSize;
+      cursor: pointer;
+      color: $primaryColorTwo;
+
+      &:hover {
+        color: $secondaryColorTwo;
+      }
+    }
+
+    &__label {
+      cursor: pointer;
+    }
+  }
+
+  .calendar-popup {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    background: $primaryColorTwo;
+    border: 1px solid $secondaryColorTwo;
+    border-radius: $card-radius;
+    box-shadow: $shadowColor;
+    padding: 0;
+    z-index: 999;
+    width: 100%;
+
+    .calendar-view {
+      .black-header {
+        background-color: $primaryColorOne;
+        color: $primaryColorTwo;
+        padding: 8px;
+        border-top-left-radius: $card-radius;
+        border-top-right-radius: $card-radius;
+        text-align: center;
+        font-weight: 700;
+        font-size: $mediumFontsize;
+        cursor: pointer;
+      }
+
+      .day-labels,
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        text-align: center;
+        gap: 6px;
+        font-size: $smallFontSize;
+        color: $primaryColorOne;
+        padding: 10px 12px;
+      }
+
+      .day-labels {
+        font-weight: 700;
+        color: $secondaryColorTwo;
+        margin-bottom: 4px;
+      }
+
+      .day-cell {
+        padding: 6px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: $smallFontSize;
+        color: $primaryColorOne;
+
+        &.selected {
+          background-color: $secondaryColorTwo;
+          color: $primaryColorTwo;
+        }
+
+        &.today {
+          background-color: $secondaryColorTwo;
+          color: $primaryColorOne;
+        }
+
+        &:hover {
+          background-color: $secondaryColorTwo;
+          color: $primaryColorTwo;
+        }
+      }
+    }
+
+    .month-year-view {
+      padding: 12px;
+
+      .year-navigation {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+
+        &__year-selection-arrow-btn {
+          background: none;
+          border: none;
+          font-size: $mediumFontSize;
+          color: $primaryColorOne;
+          cursor: pointer;
+
+          &:hover {
+            background-color: $secondaryColorTwo;
+            color: $primaryColorTwo;
+            border-radius: 4px;
+          }
+        }
+
+        .years-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 6px;
+          flex: 1;
+          text-align: center;
+          font-size: $smallFontSize;
+
+          .year-cell {
+            padding: 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            color: $primaryColorOne;
+
+            &.selected {
+              background-color: $primaryColorOne;
+              color: $primaryColorTwo;
+            }
+
+            &:hover {
+              background-color: $secondaryColorTwo;
+              color: $primaryColorTwo;
+            }
+          }
+        }
+      }
+
+      .separator {
+        border: none;
+        border-top: 1px solid #ccc;
+        margin: 10px 0;
+      }
+
+      .months-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 6px;
+        font-size: $smallFontSize;
+
+        .month-cell {
+          padding: 6px;
+          border-radius: 4px;
+          cursor: pointer;
+          text-align: center;
+          color: $primaryColorOne;
+
+          &.selected {
+            background-color: $primaryColorOne;
+            color: $primaryColorTwo;
+          }
+
+          &:hover {
+            background-color: $secondaryColorTwo;
+            color: $primaryColorTwo;
+          }
+        }
+      }
+    }
+  }
+}

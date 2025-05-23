@@ -52,8 +52,8 @@
   padding-top: 10px;
 }
 .menuText {
-  font-size: $normalFontSize;
-  font-weight: 500;
+  font-size: $mediumFontsize;
+  font-weight: $primaryFontWeight;
   color: $primaryColorTwo;
   padding-left: 10px;
 }
@@ -103,8 +103,8 @@
   color: $primaryColorTwo;
 }
 .menuItemText {
-  font-size: $normalFontSize;
-  font-weight: 500;
+  font-size: $mediumFontsize;
+  font-weight: $primaryFontWeight;
   color: $primaryColorTwo;
 }
 .menuItemAngleIcon {
@@ -169,7 +169,7 @@
   width: fit-content;
 }
 .submenuItemText {
-  font-size: $normalFontSize;
+  font-size: $mediumFontsize;
   font-weight: 400;
   color: $primaryColorTwo;
 }

@@ -23,8 +23,8 @@
 }
 
 .headerMiddleText {
-  font-size: $largeFontSize;
-  font-weight: 500;
+  font-size: $primaryFontsize;
+  font-weight: $primaryFontWeight;
   color: $primaryColorTwo;
 }
 
@@ -94,5 +94,5 @@
 }
 .profileOptionText {
   color: $primaryColorTwo;
-  font-size: $normalFontSize;
+  font-size: $mediumFontsize;
 }

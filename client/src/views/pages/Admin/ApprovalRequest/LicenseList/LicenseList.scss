@@ -1,0 +1,47 @@
+@import '@/views/components/Theme/theme.scss';
+
+
+.container{
+  margin:auto;
+  margin-top: 50px;
+  justify-content: center;
+  width:100%;
+  display:flex;
+  flex-direction: column;
+  align-items: center;  
+
+  &__table-container {
+
+    @include table-container;
+  
+    &__custom-table {
+      @include custom-table;
+
+      &__profile-image {
+        display: flex;
+        align-items: center;
+      }
+      
+  
+      td.status {
+        font-weight: 700;
+  
+        &.pending {
+          color: #f0772b;
+        }
+  
+        &.approved {
+          color: #00B015;
+        }
+  
+        &.rejected {
+          color: #FF1A01;
+        }
+  
+        &.reviewed {
+          color: #1e1ebd;
+        }
+      }
+    }
+  }
+}

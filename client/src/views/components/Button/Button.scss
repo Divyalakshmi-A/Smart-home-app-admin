@@ -129,7 +129,7 @@
   }
 
   .checkbox-label {
-    font-size: $normalFontSize;
+    font-size:$mediumFontsize;
     color: $primaryColorOne;
   }
 }
@@ -223,6 +223,6 @@ input[type='checkbox']:checked + .slider::before {
 }
 
 .toggle-label {
-  font-size: $normalFontSize;
+  font-size: $mediumFontsize;
   color: $primaryColorOne;
 }
