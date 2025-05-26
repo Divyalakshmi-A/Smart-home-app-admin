@@ -28,7 +28,6 @@
   display: flex;
   flex-direction: column;
  
-
   &:hover {
     transform: scale(1.03);
     box-shadow: $shadowColor;
@@ -64,7 +63,6 @@
 
 .settings-main__sub-container-section-one {
    border: 0 solid $primaryColorOne;
-  
 }
 
 .settings-main__sub-container-section-two {
