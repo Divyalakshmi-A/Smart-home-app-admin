@@ -1,7 +1,7 @@
 @use '@/views/components/Theme/variables' as *;
 
 .headerMainContainer {
-  background-color: $secondaryColor;
+  background-color: $primaryColorOne;
   width: 100dvw;
   height: 10dvh;
   display: flex;
@@ -23,9 +23,9 @@
 }
 
 .headerMiddleText {
-  font-size: $largeFontSize;
-  font-weight: $fontWeightMedium;
-  color: $primaryColor;
+  font-size: $primaryFontsize;
+  font-weight: 500;
+  color: $primaryColorTwo;
 }
 
 // Profile Section
@@ -46,7 +46,7 @@
   cursor: pointer;
 }
 .headerUserIcon {
-  color: $primaryColor;
+  color: $primaryColorTwo;
   height: 25px;
   width: 25px;
 }
@@ -88,11 +88,11 @@
   }
 }
 .profileOptionIcon {
-  color: $primaryColor;
+  color: $primaryColorTwo;
   height: 20px;
   width: 20px;
 }
 .profileOptionText {
-  color: $primaryColor;
-  font-size: $normalFontSize;
+  color: $primaryColorTwo;
+  font-size: $mediumFontsize;
 }

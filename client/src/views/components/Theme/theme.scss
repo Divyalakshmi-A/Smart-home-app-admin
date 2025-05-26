@@ -1,16 +1,27 @@
 @use '@/views/components/Theme/variables' as *;
 
-@mixin container {
-  background-color: $primaryColor;
-  padding: 1.5rem;
-  border: 1px solid $tertiaryColor;
-  box-shadow: $shadowColor;
-  border-top-left-radius: 15px;
-  border-bottom-left-radius: 15px;
-  border-top-right-radius: 15px;
-  border-bottom-right-radius: 15px;
+@mixin page-heading {
+	margin: 0;
+	font-family: $primaryFont;
+	font-weight: 500;
+	letter-spacing: 1px;
 }
 
+@mixin container {
+  background-color: $primaryColorTwo;
+  padding: 1.5rem;
+  border: 1px solid $primaryColorOne;
+  box-shadow: $shadowColor;
+  border-radius: $container-radius;
+}
+
+@mixin card-container{
+  background-color: $primaryColorTwo;
+  padding: 1.5rem;
+  border: 1px solid $primaryColorOne;
+  border-radius: $card-radius;
+  box-shadow: $shadowColor;
+}
 /**
  * Table Container
  * Used to wrap tables
@@ -21,8 +32,8 @@
   justify-content: center;
   align-items: center;
   overflow-x: auto;
-  background-color: $primaryColor;
-  border-radius: 10px;
+  background-color: $secondaryColorOne;
+  border-radius: $container-radius;
 }
 
 /**
@@ -37,54 +48,73 @@
   text-align: left;
                                                           
   thead {
-    background-color: $secondaryColor;
+    background-color: $primaryColorOne;
 
     th {
       padding: 20px 16px;
-      font-weight: $fontWeightBold;
-      color: $primaryColor;
-      background-color: $secondaryColor;
+      font-weight: 700;
+      color: $primaryColorTwo;
+      background-color: $primaryColorOne;
 
 
       &:first-child {
-        border-top-left-radius: $border-top-left-radius;
-        border-bottom-left-radius: $border-bottom-left-radius;
+        border-top-left-radius: $container-radius;
+        border-bottom-left-radius: $container-radius;
       }
 
       &:last-child {
-        border-top-right-radius: $border-top-right-radius;
-        border-bottom-right-radius: $border-bottom-right-radius;
+        border-top-right-radius: $container-radius;
+        border-bottom-right-radius: $container-radius;
         text-align: right;
         padding-right: 24px;
       }
     }
   }
  tbody tr {
-    border-top: 1px solid $primaryColor;
+    border-top: 1px solid $primaryColorTwo;
 
     &:nth-child(even) {
-      background-color: $primaryColor;
+      background-color: $primaryColorTwo;
     }
 
     &:nth-child(odd) {
-      background-color: $tertiaryColor;
+      background-color: $secondaryColorOne;
     }
 
     td {
       padding: 16px;
-      color: $secondaryColor;
+      color: $primaryColorOne;
 
       &:first-child {
-        border-top-left-radius: $border-bottom-left-radius;
-        border-bottom-left-radius: $border-bottom-left-radius;
+        border-top-left-radius: $container-radius;
+        border-bottom-left-radius: $container-radius;
       }
 
       &:last-child {
-        border-top-right-radius: $border-top-right-radius;
-        border-bottom-right-radius: $border-bottom-right-radius;
+        border-top-right-radius: $container-radius;
+        border-bottom-right-radius: $container-radius;
         padding-right: 24px;
         text-align: right;
       }
     }
   }
 }
+
+/**
+ * Popup Overlay
+ * Used to style popup overlay
+ */
+@mixin overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+

@@ -2,7 +2,7 @@
 
 // Sidebar Main Container
 .sidebarMainContainer {
-  background-color: $secondaryColor;
+  background-color: $primaryColorOne;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -11,7 +11,7 @@
   transition: all 0.5s ease-in-out;
 }
 .sidebarMainContainer.Expand {
-  width: 12dvw;
+  width: 14dvw;
 }
 .sidebarMainContainer.Shrink {
   width: 5dvw;
@@ -52,15 +52,15 @@
   padding-top: 10px;
 }
 .menuText {
-  font-size: $normalFontSize;
-  font-weight: $fontWeightMedium;
-  color: $primaryColor;
+  font-size: $secondaryFontsize;
+  font-weight: 500;
+  color: $primaryColorTwo;
   padding-left: 10px;
 }
 .menuIcon {
   width: 20px;
   height: 20px;
-  color: $primaryColor;
+  color: $primaryColorTwo;
   cursor: pointer;
   padding-right: 20px;
 }
@@ -98,19 +98,20 @@
   justify-content: center;
 }
 .menuItemIcon {
-  width: 20px;
-  height: 20px;
-  color: $primaryColor;
+  font-size: $mediumFontsize;
+  width: 25px;
+  height: 25px;
+  color: $primaryColorTwo;
 }
 .menuItemText {
-  font-size: $normalFontSize;
-  font-weight: $fontWeightMedium;
-  color: $primaryColor;
+  font-size: $secondaryColorOne;
+  font-weight: 500;
+  color: $primaryColorTwo;
 }
 .menuItemAngleIcon {
   width: 20px;
   height: 20px;
-  color: $primaryColor;
+  color: $primaryColorTwo;
 }
 
 // Main Container for Submenu
@@ -147,37 +148,36 @@
 }
 .submenuItemDiv.Active {
   .submenuItemText {
-    font-weight: $fontWeightBold;
+    font-weight: 700;
     text-decoration: underline;
   }
 }
 .submenuItemDiv.InActive {
   .submenuItemText {
-    font-weight: $fontWeightNormal;
+    font-weight: 400;
     text-decoration: none;
   }
 }
 .submenuItemDiv.Shrink.Active {
   .submenuItemIcon {
-    border-bottom: 1px solid $primaryColor;
+    border-bottom: 1px solid $primaryColorTwo;
   }
 }
 .submenuItemIcon {
-  width: 20px;
-  height: 20px;
-  color: $primaryColor;
+  width: 25px;
+  height: 25px;
+  color: $primaryColorTwo;
   width: fit-content;
 }
 .submenuItemText {
-  font-size: $normalFontSize;
-  font-weight: $fontWeightNormal;
-  color: $primaryColor;
+  font-size: $secondaryFontsize;
+  font-weight: 400;
+  color: $primaryColorTwo;
 }
 
 @media screen and (min-width: 901px) and (max-width: 1200px) {
   .sidebarMainContainer.Expand {
-    max-width: 15dvw;
-    min-width: 17dvw;
+    min-width: 20dvw;
   }
   .sidebarMainContainer.Shrink {
     width: 8dvw;

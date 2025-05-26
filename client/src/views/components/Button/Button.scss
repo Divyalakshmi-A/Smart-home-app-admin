@@ -43,8 +43,8 @@
   }
 
   &.filled.enabled {
-    background-color: $secondaryColor;
-    color: $primaryColor;
+    background-color: $primaryColorOne;
+    color: $primaryColorTwo;
   }
 
   &.filled.disabled {
@@ -53,13 +53,13 @@
   }
 
   &.outlined.enabled {
-    background-color: $primaryColor;
-    color: $secondaryColor;
+    background-color: $primaryColorTwo;
+    color: $primaryColorOne;
     border: 2px solid rgb(119, 111, 111);
   }
 
   &.outlined.disabled {
-    background-color: $primaryColor;
+    background-color: $primaryColorTwo;
     color: #999999;
     border: 2px solid #ccc;
   }
@@ -84,9 +84,9 @@
 .custom-box {
   width: 16px;
   height: 16px;
-  border: 2px solid $secondaryColor; 
+  border: 2px solid $primaryColorOne; 
   border-radius: 4px;
-  background-color: $primaryColor;
+  background-color: $primaryColorTwo;
   position: relative;
   transition: background-color 0.3s ease, border-color 0.3s ease;
 
@@ -106,8 +106,8 @@
 }
 
   input:checked + .custom-box {
-    background-color: $secondaryColor; 
-    border-color: $secondaryColor;
+    background-color: $primaryColorOne; 
+    border-color: $primaryColorOne;
 
     &::after {
       opacity: 1;
@@ -129,8 +129,8 @@
   }
 
   .checkbox-label {
-    font-size: $normalFontSize;
-    color: $secondaryColor;
+    font-size:$mediumFontsize;
+    color: $primaryColorOne;
   }
 }
 
@@ -148,7 +148,7 @@
 .custom-circle {
   width: 14px; 
   height: 14px;
-  border: 2px solid $secondaryColor;
+  border: 2px solid $primaryColorOne;
   border-radius: 50%;
   margin-right: 8px;
   position: relative;
@@ -158,7 +158,7 @@ input[type='radio']:checked + .custom-circle::after {
   content: '';
   width: 9px; // slightly larger inner dot
   height: 9px;
-  background: $secondaryColor;
+  background: $primaryColorOne;
   border-radius: 50%;
   position: absolute;
   top: 50%;
@@ -185,8 +185,8 @@ input[type='radio']:checked + .custom-circle::after {
   position: relative;
   width: 36px;
   height: 16px;
-  background-color: $primaryColor;
-  border: 1px solid $secondaryColor;
+  background-color: $primaryColorTwo;
+  border: 1px solid $primaryColorOne;
   border-radius: 20px;
   transition: background-color 0.3s ease;
 }
@@ -198,8 +198,8 @@ input[type='radio']:checked + .custom-circle::after {
   width: 11px;
   left: 2px;
   top: 2px;
-  background-color: $secondaryColor; /* <-- change from white to black */
-  border: 1px solid $primaryColor;
+  background-color: $primaryColorOne; /* <-- change from white to black */
+  border: 1px solid $primaryColorTwo;
   border-radius: 50%;
   transition: transform 0.3s ease, background-color 0.3s ease;
 }
@@ -207,12 +207,12 @@ input[type='radio']:checked + .custom-circle::after {
 
 /* ON State */
 input[type='checkbox']:checked + .slider {
-  background-color: $secondaryColor;
+  background-color: $primaryColorOne;
 }
 
 input[type='checkbox']:checked + .slider::before {
   transform: translateX(20px);
-  background-color: $primaryColor;
+  background-color: $primaryColorTwo;
   border: none;
 }
 
@@ -223,6 +223,6 @@ input[type='checkbox']:checked + .slider::before {
 }
 
 .toggle-label {
-  font-size: $normalFontSize;
-  color: $secondaryColor;
+  font-size: $mediumFontsize;
+  color: $primaryColorOne;
 }

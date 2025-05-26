@@ -8,40 +8,40 @@
   &__label {
     display: block;
     margin-bottom: 6px;
-    font-weight: $fontWeightMedium;
-    color: $secondaryColor;
+    font-weight: 500;
+    color: $primaryColorOne;
   }
 
   .input-wrapper {
     display: flex;
     align-items: center;
-    border: 1px solid $secondaryColor;
+    border: 1px solid $primaryColorOne;
     padding: 8px 12px;
     border-radius: 3px;
     cursor: pointer;
-    background: $primaryColor;
+    background: $primaryColorTwo;
 
     &:focus-within {
-      border: 2px solid $quaternaryColor;
+      border: 2px solid $secondaryColorTwo;
     }
 
     svg {
       margin-right: 8px;
-      color: $secondaryColor;
+      color: $primaryColorOne;
     }
 
     &__input-box {
       border: none;
       outline: none;
       width: 100%;
-      font-size: $normalFontSize;
-      color: $secondaryColor;
+      font-size: $mediumFontsize;
+      color: $primaryColorOne;
       background: transparent;
 
       &::placeholder {
-        color: $secondaryColor;
+        color: $primaryColorOne;
         font-size: $smallFontSize;
-        font-weight: $fontWeightNormal;
+        font-weight: 400;
       }
     }
   }
@@ -50,7 +50,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-weight: $fontWeightBold;
+    font-weight: 700;
     padding: 0.5rem;
 
     &__arrow-button {
@@ -58,10 +58,10 @@
       border: none;
       font-size: $mediumFontSize;
       cursor: pointer;
-      color: $primaryColor;
+      color: $primaryColorTwo;
 
       &:hover {
-        color: $quaternaryColor;
+        color: $secondaryColorTwo;
       }
     }
 
@@ -74,9 +74,9 @@
     position: absolute;
     top: 64px;
     left: 0;
-    background: $primaryColor;
-    border: 1px solid $quaternaryColor;
-    border-radius: 12px;
+    background: $primaryColorTwo;
+    border: 1px solid $secondaryColorTwo;
+    border-radius: $card-radius;
     box-shadow: $shadowColor;
     padding: 0;
     z-index: 999;
@@ -84,14 +84,14 @@
 
     .calendar-view {
       .black-header {
-        background-color: $secondaryColor;
-        color: $primaryColor;
+        background-color: $primaryColorOne;
+        color: $primaryColorTwo;
         padding: 8px;
-        border-top-left-radius: 12px;
-        border-top-right-radius: 12px;
+        border-top-left-radius: $card-radius;
+        border-top-right-radius: $card-radius;
         text-align: center;
-        font-weight: $fontWeightBold;
-        font-size: $normalFontSize;
+        font-weight: 700;
+        font-size: $mediumFontsize;
         cursor: pointer;
       }
 
@@ -102,13 +102,13 @@
         text-align: center;
         gap: 6px;
         font-size: $smallFontSize;
-        color: $secondaryColor;
+        color: $primaryColorOne;
         padding: 10px 12px;
       }
 
       .day-labels {
-        font-weight: $fontWeightBold;
-        color: $quaternaryColor;
+        font-weight: 700;
+        color: $secondaryColorTwo;
         margin-bottom: 4px;
       }
 
@@ -117,21 +117,21 @@
         border-radius: 4px;
         cursor: pointer;
         font-size: $smallFontSize;
-        color: $secondaryColor;
+        color: $primaryColorOne;
 
         &.selected {
-          background-color: $quaternaryColor;
-          color: $primaryColor;
+          background-color: $secondaryColorTwo;
+          color: $primaryColorTwo;
         }
 
         &.today {
-          background-color: $quaternaryColor;
-          color: $secondaryColor;
+          background-color: $secondaryColorTwo;
+          color: $primaryColorOne;
         }
 
         &:hover {
-          background-color: $quaternaryColor;
-          color: $primaryColor;
+          background-color: $secondaryColorTwo;
+          color: $primaryColorTwo;
         }
       }
     }
@@ -149,12 +149,12 @@
           background: none;
           border: none;
           font-size: $mediumFontSize;
-          color: $secondaryColor;
+          color: $primaryColorOne;
           cursor: pointer;
 
           &:hover {
-            background-color: $quaternaryColor;
-            color: $primaryColor;
+            background-color: $secondaryColorTwo;
+            color: $primaryColorTwo;
             border-radius: 4px;
           }
         }
@@ -171,16 +171,16 @@
             padding: 6px;
             border-radius: 4px;
             cursor: pointer;
-            color: $secondaryColor;
+            color: $primaryColorOne;
 
             &.selected {
-              background-color: $secondaryColor;
-              color: $primaryColor;
+              background-color: $primaryColorOne;
+              color: $primaryColorTwo;
             }
 
             &:hover {
-              background-color: $quaternaryColor;
-              color: $primaryColor;
+              background-color: $secondaryColorTwo;
+              color: $primaryColorTwo;
             }
           }
         }
@@ -203,16 +203,16 @@
           border-radius: 4px;
           cursor: pointer;
           text-align: center;
-          color: $secondaryColor;
+          color: $primaryColorOne;
 
           &.selected {
-            background-color: $secondaryColor;
-            color: $primaryColor;
+            background-color: $primaryColorOne;
+            color: $primaryColorTwo;
           }
 
           &:hover {
-            background-color: $quaternaryColor;
-            color: $primaryColor;
+            background-color: $secondaryColorTwo;
+            color: $primaryColorTwo;
           }
         }
       }
