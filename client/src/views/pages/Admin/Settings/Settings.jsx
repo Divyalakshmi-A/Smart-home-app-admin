@@ -3,10 +3,16 @@ import {HiMiniWrenchScrewdriver} from 'react-icons/hi2';
 import {TbCurrencyDollar} from 'react-icons/tb';
 
 import './Settings.scss';
-
+/**
+ * Settings component for the admin.
+ * Renders a settings page with options for service and app configuration.
+ * 
+ * @returns {JSX.Element} of rendered settings component
+ */
 const Settings = () => {
   const navigate = useNavigate ();
 
+  // settingsOptions is used to define the list of setting cards to display on the settings page, including their text, icon, route, and container class.
   const settingsOptions = [
     {
       'id':1,
@@ -25,11 +31,10 @@ const Settings = () => {
       'containerClass':'settings-main__sub-container-section-two'
     }
   ];
-
+ 
+  // Navigates to the specified path when a settings card is clicked
   const handleNavigation = (path) => {
-    if (path) {
-      navigate (path);
-    }
+    if (path) navigate (path);
   };
 
   return (
