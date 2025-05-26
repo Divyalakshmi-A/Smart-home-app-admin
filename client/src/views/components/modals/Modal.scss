@@ -1,16 +1,7 @@
 @use '@/views/components/Theme/variables' as *;
 
 .popup-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
+  @include overlay;
 }
 
 .popup-modal {
@@ -99,7 +90,7 @@
   }
 
   .popup-body {
-    font-size: $normalFontSize;
+    font-size: $mediumFontsize;
   }
 
   .popup-buttons {
@@ -127,7 +118,7 @@
   }
 
   .popup-body {
-    font-size: $normalFontSize;
+    font-size: $mediumFontsize;
   }
 
   .popup-buttons {
