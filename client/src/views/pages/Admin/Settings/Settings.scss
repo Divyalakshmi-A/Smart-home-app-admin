@@ -1,105 +1,93 @@
 @use '@/views/components/Theme/variables' as *;
 @import '../../../components/Theme/theme.scss';
 
-.settings-title {
-  font-size: $mediumFontsize;
-  margin-left: 25px;
-  margin-top: 40px;
-  min-height: 40px;
-  max-height: 40px;
-}
+.settings-main {
+  @include page-subcontainer;
 
-.settings-container {
-  display: flex;
-  flex-direction: row;
-  gap: 4rem;
-  padding: 2rem 3rem 0rem 0rem;
- 
+  &__header {
+    font-size: $mediumFontsize;
+    margin: 0px;
+    padding-bottom: 5px;
+  }
 
+  &__sub-container {
+    border: 0 solid $primaryColorOne;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
 }
 
 .settings-section {
-
   @include card-container;
-  border: 0px solid $primaryColorOne; 
-  margin-top: 50px;
-  margin-left: -40px;
+  border: 0 solid $primaryColorOne;
   width: 250px;
-  max-height: 100px;
   padding: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+ 
 
   &:hover {
     transform: scale(1.03);
-    box-shadow:$shadowColor;
-  }
-   &__header {
-    display: flex;
-    align-items: center;  
-    gap: 0.5rem;         
-    margin-bottom: 0.0rem; 
+    box-shadow: $shadowColor;
+    cursor: pointer;
   }
 
-   &__icon {
-    font-size: 24px;       
+  &__icon {
+    font-size: 28px;
     color: $primaryColorOne;
-    margin-bottom: 0;    
   }
 
   &__title {
     font-size: $secondaryFontsize;
     font-family: $fontFamily;
-    margin-bottom: 0.9rem; 
-    letter-spacing: $letterSpacing;    
+    letter-spacing: $letterSpacing;
   }
 
-  &__text  {
-    font-size:$smallFontSize;
-    color:$primaryColorOne;
-    line-height: 1.5;
-    margin-top: 5px;
-    padding-left: 35px;
+  &__text {
+    font-size: $smallFontSize;
+    color: $primaryColorOne;
     letter-spacing: $letterSpacing;
-    
+    padding-left: 40px;
+    margin: 0;
+  }
+
+  &__icon-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   column-gap: 10px;
   }
 }
 
-  @media screen and (max-width: 600px) {
-      .settings-title {
-    font-size: $mediumFontsize;
-    margin-left: 15px;
-    margin-top: 20px;
-  }
+.settings-main__sub-container-section-one {
+   border: 0 solid $primaryColorOne;
+  
+}
 
-  .settings-container {
+.settings-main__sub-container-section-two {
+   border: 0 solid $primaryColorOne;
+}
+
+@media screen and (max-width: 600px) {
+  .settings-main__sub-container {
     flex-direction: column;
-    padding: 0rem;
-    gap: 0rem;
-    margin-left: -10px;
-    margin-right:50px;
-    margin-bottom: 10px;
-    padding: 1rem 0.5rem;
-
+    gap: 1rem;
   }
 
   .settings-section {
     width: 100%;
-    max-width: 100%;
-    margin-left: 0;
-    align-items: center;
-    text-align: center;
-     
-    &__header {
-      justify-content: center;
-      letter-spacing: $letterSpacing;
+    max-width: 300px;
+    padding-left: 40px;
+
+    &__icon {
+      margin: 0 auto 0.5rem;
     }
 
     &__text {
-      color: #949494;
       padding-left: 0;
-      letter-spacing: $letterSpacing;
     }
   }
 }
-
-
-

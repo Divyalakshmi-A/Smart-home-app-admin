@@ -1,3 +1,5 @@
+@use '@/views/components/Theme/variables' as *;
+
 .staticMainContainer {
     display: grid;
     grid-template-rows: 10dvh 1fr;
@@ -14,4 +16,5 @@
     display: flex;
     flex: 1;
     min-width: 0;
+    background-color: $backgroundColor;
   }

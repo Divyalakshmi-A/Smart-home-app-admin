@@ -7,6 +7,13 @@
 	letter-spacing: 1px;
 }
 
+@mixin page-subcontainer{
+ background-color: white;
+ padding: 15px;
+ margin: 15px;
+ width: 100%;
+}
+
 @mixin container {
   background-color: $primaryColorTwo;
   padding: 1.5rem;
