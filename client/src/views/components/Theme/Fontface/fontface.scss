@@ -1,0 +1,25 @@
+@import '../variables.scss';
+
+@font-face {
+  font-family: $primaryFontFamily;
+  src: url(../Fonts/Helvetica-Font/helvetica-light-587ebe5a59211.ttf);
+  font-weight: lighter;
+}
+@font-face {
+  font-family: $primaryFontFamily;
+  src: url(../Fonts/Helvetica-Font/Helvetica-BoldOblique.ttf);
+  font-style: oblique;
+  font-weight:bold;
+}
+@font-face {
+  font-family: $primaryFontFamily;
+  src: url(../Fonts/Helvetica-Font/Helvetica-Bold.ttf);
+  font-style:normal;
+  font-weight:bold;
+}
+@font-face {
+  font-family: $primaryFontFamily;
+  src: url(../Fonts/Helvetica-Font/Helvetica1.ttf);
+  font-style:normal;
+  font-weight:normal;
+}

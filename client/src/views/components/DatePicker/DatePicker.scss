@@ -1,7 +1,7 @@
 @use '@/views/components/Theme/variables' as *;
 
 .custom-datepicker {
-  font-family: $fontFamily;
+  font-family: $primaryFontFamily;
   position: relative;
   width: 250px;
 
