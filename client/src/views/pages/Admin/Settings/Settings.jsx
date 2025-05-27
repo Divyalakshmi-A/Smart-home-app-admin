@@ -3,6 +3,7 @@ import {HiMiniWrenchScrewdriver} from 'react-icons/hi2';
 import {TbCurrencyDollar} from 'react-icons/tb';
 
 import './Settings.scss';
+
 /**
  * Settings component for the admin.
  * Renders a settings page with options for service and app configuration.
@@ -19,16 +20,16 @@ const Settings = () => {
       'title':'Service Configuration',
       'description':'Create a new service using the specified settings configuration',
       'icon':HiMiniWrenchScrewdriver,
-      'navPath':'/settings/service-config',
-      'containerClass':'settings-main__sub-container-section-one'
+      'navPath':'/settings/service-config'
+      // 'containerClass':'settings-main__sub-container-section-one'
     },
     {
       'id':2,
       'title':'App Configuration',
       'description':'Add an app configuration here',
       'icon':TbCurrencyDollar,
-      'navPath':'/settings/app-config',
-      'containerClass':'settings-main__sub-container-section-two'
+      'navPath':'/settings/app-config'
+      // 'containerClass':'settings-main__sub-container-section-two'
     }
   ];
  
@@ -44,14 +45,14 @@ const Settings = () => {
         {settingsOptions.map ((option) => (
           <div
             key={option.id}
-            className={`settings-section ${option.containerClass}`}
+            className='settings-main__sub-container__section'
             onClick={() => handleNavigation (option.navPath)}
           >
-            <div className ='settings-section__icon-container'>
-              <option.icon className='settings-section__icon' />
-              <h2 className='settings-section__title'>{option.title}</h2>
+            <div className ='settings-main__sub-container__section__icon-container'>
+              <option.icon className='settings-main__sub-container__section__icon-container__icon' />
+              <h2 className='settings-main__sub-container__section__icon-container__title'>{option.title}</h2>
             </div>
-            <p className='settings-section__text'>{option.description}</p>
+            <p className='settings-main__sub-container__section__text'>{option.description}</p>
           </div>
         ))}
       </div>
