@@ -29,6 +29,7 @@
   border-radius: $card-radius;
   box-shadow: $shadowColor;
 }
+
 /**
  * Table Container
  * Used to wrap tables
@@ -39,7 +40,6 @@
   justify-content: center;
   align-items: center;
   overflow-x: auto;
-  background-color: $secondaryColorOne;
   border-radius: $container-radius;
 }
 
@@ -66,12 +66,10 @@
 
       &:first-child {
         border-top-left-radius: $container-radius;
-        border-bottom-left-radius: $container-radius;
       }
 
       &:last-child {
         border-top-right-radius: $container-radius;
-        border-bottom-right-radius: $container-radius;
         text-align: right;
         padding-right: 24px;
       }
@@ -85,21 +83,14 @@
     }
 
     &:nth-child(odd) {
-      background-color: $secondaryColorOne;
+      background-color: $backgroundColor;
     }
 
     td {
       padding: 16px;
       color: $primaryColorOne;
 
-      &:first-child {
-        border-top-left-radius: $container-radius;
-        border-bottom-left-radius: $container-radius;
-      }
-
       &:last-child {
-        border-top-right-radius: $container-radius;
-        border-bottom-right-radius: $container-radius;
         padding-right: 24px;
         text-align: right;
       }
