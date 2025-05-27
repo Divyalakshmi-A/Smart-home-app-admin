@@ -22,7 +22,10 @@ import './Button.scss';
  * @param {boolean|string} [props.checked]              - Checked state for checkbox/radio/toggle
  * @param {Function} [props.onChange]                   - Change event handler for inputs
  * @param {string[]} [props.options=[]]                 - Options array for dynamic radio group
- *
+ * @param {string} [fontColor] - Font/text color for the button. Applicable to both filled and outlined default buttons.
+ * @param {string} [outlineColor] - Border color for outlined buttons. Only used when `isFilledButton` is false.
+ * @param {string} [backgroundColor] - Background color for filled default buttons. Only used when `isFilledButton` is true.
+ * 
  * @returns {JSX.Element|null} The rendered Button component or null if hidden.
  */
 const Button = ({
@@ -40,7 +43,10 @@ const Button = ({
   name,                     
   checked,                   
   onChange,                 
-  options = []               
+  options = [],
+  fontColor,          
+  outlineColor,        
+  backgroundColor     
 }) => {
   // PropTypes runtime validation
   PropTypes.checkPropTypes (Button.propTypes, {
@@ -49,7 +55,16 @@ const Button = ({
   }, 'prop', 'Button');
 
   // Common inline styles
-  const commonStyle = {width, height, fontSize};
+  const commonStyle = {
+    width,
+    height,
+    fontSize,
+    ...(type === 'default' && {
+      'color':fontColor,
+      'backgroundColor':isFilledButton ? backgroundColor : 'transparent',
+      'border':!isFilledButton && outlineColor ? `2px solid ${outlineColor}` : undefined
+    })
+  };
 
   /**
    * Internal handler for toggle inputs
@@ -157,7 +172,10 @@ Button.propTypes = {
   'name':PropTypes.string,
   'checked':PropTypes.oneOfType ([PropTypes.bool, PropTypes.string]),
   'onChange':PropTypes.func,
-  'options':PropTypes.arrayOf (PropTypes.string)
+  'options':PropTypes.arrayOf (PropTypes.string),
+  'fontColor':PropTypes.string,        
+  'outlineColor':PropTypes.string,     
+  'backgroundColor':PropTypes.string   
 };
 
 export default Button;
