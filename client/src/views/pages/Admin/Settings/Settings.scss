@@ -27,7 +27,7 @@
       flex-direction: column;
 
       &:hover {
-        transform: scale(1.03);
+        transform: scale(1.04);
         box-shadow: $shadowColor;
         cursor: pointer;
       }
@@ -52,10 +52,11 @@
 
       &__text {
         font-size: $smallFontSize;
-        color: $primaryColorOne;
+        color: $secondaryColorThree;
         letter-spacing: $letterSpacing;
-        padding-left: 40px;
         margin: 0;
+        font-family: $fontFamily;
+        padding-left: 30px;
       }
     }
   }
