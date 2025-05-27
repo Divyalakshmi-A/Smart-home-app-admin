@@ -11,7 +11,7 @@
   transition: all 0.5s ease-in-out;
 }
 .sidebarMainContainer.Expand {
-  width: 12dvw;
+  width: 14dvw;
 }
 .sidebarMainContainer.Shrink {
   width: 5dvw;
@@ -52,7 +52,7 @@
   padding-top: 10px;
 }
 .menuText {
-  font-size: $mediumFontsize;
+  font-size: $secondaryFontsize;
   font-weight: 500;
   color: $primaryColorTwo;
   padding-left: 10px;
@@ -98,12 +98,13 @@
   justify-content: center;
 }
 .menuItemIcon {
-  width: 20px;
-  height: 20px;
+  font-size: $mediumFontsize;
+  width: 25px;
+  height: 25px;
   color: $primaryColorTwo;
 }
 .menuItemText {
-  font-size: $mediumFontsize;
+  font-size: $secondaryFontsize;
   font-weight: 500;
   color: $primaryColorTwo;
 }
@@ -163,21 +164,21 @@
   }
 }
 .submenuItemIcon {
-  width: 20px;
-  height: 20px;
+  width: 25px;
+  height: 25px;
   color: $primaryColorTwo;
   width: fit-content;
 }
 .submenuItemText {
-  font-size: $mediumFontsize;
+  font-size: $secondaryFontsize;
   font-weight: 400;
   color: $primaryColorTwo;
 }
 
 @media screen and (min-width: 901px) and (max-width: 1200px) {
   .sidebarMainContainer.Expand {
-    max-width: 15dvw;
-    min-width: 17dvw;
+    min-width: 20dvw;
+    min-width: 20dvw;
   }
   .sidebarMainContainer.Shrink {
     width: 8dvw;
