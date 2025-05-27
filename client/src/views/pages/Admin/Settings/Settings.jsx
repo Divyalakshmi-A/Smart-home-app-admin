@@ -21,7 +21,6 @@ const Settings = () => {
       'description':'Create a new service using the specified settings configuration',
       'icon':HiMiniWrenchScrewdriver,
       'navPath':'/settings/service-config'
-      // 'containerClass':'settings-main__sub-container-section-one'
     },
     {
       'id':2,
@@ -29,7 +28,6 @@ const Settings = () => {
       'description':'Add an app configuration here',
       'icon':TbCurrencyDollar,
       'navPath':'/settings/app-config'
-      // 'containerClass':'settings-main__sub-container-section-two'
     }
   ];
  
