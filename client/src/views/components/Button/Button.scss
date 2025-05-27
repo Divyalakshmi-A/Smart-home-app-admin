@@ -7,7 +7,6 @@
 }
 
 .button-component {
-  margin-left: 30px;
   border: none;
   cursor: pointer;
   padding: 5px 10px;
@@ -129,7 +128,7 @@
   }
 
   .checkbox-label {
-    font-size:$mediumFontsize;
+    font-size:$secondaryFontsize;
     color: $primaryColorOne;
   }
 }
@@ -223,6 +222,6 @@ input[type='checkbox']:checked + .slider::before {
 }
 
 .toggle-label {
-  font-size: $mediumFontsize;
+  font-size: $secondaryFontsize;
   color: $primaryColorOne;
 }
