@@ -27,6 +27,46 @@ import './Button.scss';
  * @param {string} [backgroundColor] - Background color for filled default buttons. Only used when `isFilledButton` is true.
  * 
  * @returns {JSX.Element|null} The rendered Button component or null if hidden.
+ * 
+ * * @example
+ * Default Filled Button:
+ * <Button
+ *   type="default"
+ *   label="Submit"
+ *   onClick={() => console.log('Clicked')}
+ *   isEnabled={true}
+ *   isFilledButton={true}
+ *   fontColor="#ffffff"
+ *   backgroundColor="#007bff"
+ *   outlineColor="#007bff"
+ * />
+ * 
+ * Toggle Switch:
+ * <Button
+ *   type="toggle"
+ *   label="Enable Notifications"
+ *   checked={false}
+ *   onChange={(e) => console.log(e.target.checked)}
+ *   isEnabled={true}
+ * />
+ * 
+ * Radio Buttons:
+ * <Button
+ *   type="radio"
+ *   name="gender"
+ *   options={['Male', 'Female']}
+ *   onChange={(value) => console.log('Selected:', value)}
+ *   isEnabled={true}
+ * />
+ * 
+ * // Checkbox:
+ * <Button
+ *   type="checkbox"
+ *   label="Accept Terms"
+ *   checked={true}
+ *   onChange={(e) => console.log(e.target.checked)}
+ *   isEnabled={true}
+ * />
  */
 const Button = ({
   type = 'default',         
@@ -73,15 +113,7 @@ const Button = ({
     })
   };
 
-  /** 
-   * Checkbox:
-   * <Button
-   *   type="checkbox"
-   *   label="Accept Terms"
-   *   checked={true}
-   *   onChange={(e) => console.log(e.target.checked)}
-   *   isEnabled={true}/>
-   */
+  // Render a checkbox input when the type is 'checkbox' 
   if (type === 'checkbox') {
     return (
       <label
@@ -100,17 +132,7 @@ const Button = ({
     );
   }
 
-  /** 
-   * /Render a styled checkbox input when the type is 'radio' 
-   * Radio Buttons:
-   * <Button
-   *   type="radio"
-   *   name="gender"
-   *   options={['Male', 'Female']}
-   *   onChange={(value) => console.log('Selected:', value)}
-   *   isEnabled={true} />
-   * 
-   */
+  // Render a styled checkbox input when the type is 'radio' 
   if (type === 'radio' && options.length) {
     return (
       <div
@@ -134,18 +156,7 @@ const Button = ({
     );
   }
 
-  /**
-   * Render a styled checkbox input when the type is 'toggle'
-   * 
-   * Toggle Switch:
-   * <Button
-   *   type="toggle"
-   *   label="Enable Notifications"
-   *   checked={false}
-   *   onChange={(e) => console.log(e.target.checked)}
-   *   isEnabled={true} />
-   * 
-   */
+  // Render a styled checkbox input when the type is 'toggle'
   if (type === 'toggle') {
     return (
       <label
@@ -164,19 +175,6 @@ const Button = ({
     );
   }
 
-  /**
-   * 
-   * Button:
-   * <Button
-   *   type="default"
-   *   label="Submit"
-   *   onClick={() => console.log('Clicked')}
-   *   isEnabled={true}
-   *   isFilledButton={true}
-   *   fontColor="#ffffff"
-   *   backgroundColor="#007bff"
-   *   outlineColor="#007bff"/>
-   */
   return (
     <div className='button-component-main-container'>
       <button

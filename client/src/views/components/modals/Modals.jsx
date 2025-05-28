@@ -18,24 +18,8 @@ import './Modal.scss';
  * @param {string} [props.cancelLabel='Cancel']  - Label text for the cancel button.
  *
  * @returns {JSX.Element|null} The modal JSX or null if hidden.
- */
-const PopupModal = ({
-  show,
-  title,
-  // eslint-disable-next-line no-unused-vars
-  Body,
-  onSuccess,
-  onCancel,
-  successLabel,
-  cancelLabel
-}) => {
-  // Only render when show prop is 'visible'
-  if (show !== 'visible') return null;
-
-
-  /**
- * PopupModal Usage Example:
  * 
+ * @example
  * const [showModal, setShowModal] = React.useState('hidden');
  * 
  * <PopupModal
@@ -54,6 +38,19 @@ const PopupModal = ({
  * // To close modal:
  * setShowModal('hidden');
  */
+const PopupModal = ({
+  show,
+  title,
+  // eslint-disable-next-line no-unused-vars
+  Body,
+  onSuccess,
+  onCancel,
+  successLabel,
+  cancelLabel
+}) => {
+  // Only render when show prop is 'visible'
+  if (show !== 'visible') return null;
+
   return (
     <div className='popup-overlay'>
       <div
