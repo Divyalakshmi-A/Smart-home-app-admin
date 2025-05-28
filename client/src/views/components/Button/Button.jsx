@@ -27,6 +27,46 @@ import './Button.scss';
  * @param {string} [backgroundColor] - Background color for filled default buttons. Only used when `isFilledButton` is true.
  * 
  * @returns {JSX.Element|null} The rendered Button component or null if hidden.
+ * 
+ * @example
+ * Default Filled Button:
+ * <Button
+ *   type="default"                        // Default button type
+ *   label="Submit"                        // Button label text
+ *   onClick={() => console.log('Clicked')} // Click handler
+ *   isEnabled={true}                      // Button enabled state
+ *   isFilledButton={true}                 // Use filled style
+ *   fontColor="#ffffff"                   // Text color
+ *   backgroundColor="#007bff"             // Filled button background
+ *   outlineColor="#007bff"                // Border color for outline (used if not filled)
+ * />
+ * 
+ * Toggle Switch:
+ * <Button
+ *   type="toggle"                         // Toggle input type
+ *   label="Enable Notifications"         
+ *   checked={false}                       // Toggle checked state
+ *   onChange={(e) => console.log(e.target.checked)} // Change handler
+ *   isEnabled={true}                      // Toggle enabled state
+ * />
+ * 
+ * Radio Buttons:
+ * <Button
+ *   type="radio"                          // Radio button type
+ *   name="gender"                         // Radio group name
+ *   options={['Male', 'Female']}          // Radio options
+ *   onChange={(value) => console.log('Selected:', value)} // Option select handler
+ *   isEnabled={true}                      // Enabled state
+ * />
+ * 
+ * Checkbox:
+ * <Button
+ *   type="checkbox"                       // Checkbox input type
+ *   label="Accept Terms"                  // Checkbox label
+ *   checked={true}                        // Checkbox checked state
+ *   onChange={(e) => console.log(e.target.checked)} // Change handler
+ *   isEnabled={true}                      // Checkbox enabled state
+ * />
  */
 const Button = ({
   type = 'default',         
@@ -63,19 +103,17 @@ const Button = ({
       'color':fontColor,
       'backgroundColor':isFilledButton ? backgroundColor : 'transparent',
       'border':!isFilledButton && outlineColor ? `2px solid ${outlineColor}` : undefined
+    }),
+    ...(isEnabled === false && !isFilledButton && {
+      'color':fontColor,
+      'backgroundColor':'transparent',
+      'border':outlineColor ? `2px solid ${outlineColor}` : undefined,
+      'opacity':0.5,
+      'cursor':'not-allowed'
     })
   };
 
-  /**
-   * Internal handler for toggle inputs
-   * @param {Event} e - Change event
-   */
-  const handleToggleChange = (e) => {
-    if (isEnabled) e.checked = true;
-    else e.checked = false;
-  };
-
-  // Render a styled checkbox input when the type is 'checkbox'
+  // Render a checkbox input when the type is 'checkbox' 
   if (type === 'checkbox') {
     return (
       <label
@@ -128,7 +166,7 @@ const Button = ({
         <input
           type='checkbox'
           checked={checked}
-          onChange={handleToggleChange}
+          onChange={onChange}
           disabled={!isEnabled}
         />
         <span className='slider' />
@@ -137,7 +175,6 @@ const Button = ({
     );
   }
 
-  // Default button
   return (
     <div className='button-component-main-container'>
       <button
