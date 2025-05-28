@@ -6,9 +6,9 @@
   border: none;
   border-radius: 20px;
   padding: 0 1rem;
-  background-color:$secondaryColorOne;
+  background-color:$backgroundColor;
   gap: 0.5rem;
-  font-family: $fontFamily;
+  font-family: $primaryFontFamily;
   font-size: $smallFontSize;
   box-shadow: $shadowColor;
   
@@ -18,7 +18,7 @@
     background: transparent;
     outline: none;
     font-size: inherit;
-    font-family: $fontFamily;
+    font-family: $primaryFontFamily;
 
     &::placeholder {
       font-size: $smallFontSize;

@@ -1,5 +1,5 @@
 @use '@/views/components/Theme/variables' as *;
-@import '../../../components/Theme/theme.scss';
+@use '@/views/components/Theme/theme.scss' as *;
 
 .settings-main {
   @include page-subcontainer;
@@ -45,7 +45,7 @@
 
         &__title {
           font-size: $secondaryFontsize;
-          font-family: $fontFamily;
+          font-family: $primaryFontFamily;
           letter-spacing: $letterSpacing;
         }
       }
@@ -55,7 +55,7 @@
         color: $secondaryColorThree;
         letter-spacing: $letterSpacing;
         margin: 0;
-        font-family: $fontFamily;
+        font-family: $primaryFontFamily;
         padding-left: 30px;
       }
     }
