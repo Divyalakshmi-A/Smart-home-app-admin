@@ -1,5 +1,6 @@
 @use '@/views/components/Theme/variables' as *;
-@import '../../../components/Theme/theme.scss';
+@use '@/views/components/Theme/Fontface/fontface.scss' as *;
+@use '@/views/components/Theme/theme.scss' as *;
 
 .settings-main {
   @include page-subcontainer;
