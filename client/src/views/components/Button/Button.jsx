@@ -28,44 +28,44 @@ import './Button.scss';
  * 
  * @returns {JSX.Element|null} The rendered Button component or null if hidden.
  * 
- * * @example
+ * @example
  * Default Filled Button:
  * <Button
- *   type="default"
- *   label="Submit"
- *   onClick={() => console.log('Clicked')}
- *   isEnabled={true}
- *   isFilledButton={true}
- *   fontColor="#ffffff"
- *   backgroundColor="#007bff"
- *   outlineColor="#007bff"
+ *   type="default"                        // Default button type
+ *   label="Submit"                        // Button label text
+ *   onClick={() => console.log('Clicked')} // Click handler
+ *   isEnabled={true}                      // Button enabled state
+ *   isFilledButton={true}                 // Use filled style
+ *   fontColor="#ffffff"                   // Text color
+ *   backgroundColor="#007bff"             // Filled button background
+ *   outlineColor="#007bff"                // Border color for outline (used if not filled)
  * />
  * 
  * Toggle Switch:
  * <Button
- *   type="toggle"
- *   label="Enable Notifications"
- *   checked={false}
- *   onChange={(e) => console.log(e.target.checked)}
- *   isEnabled={true}
+ *   type="toggle"                         // Toggle input type
+ *   label="Enable Notifications"         
+ *   checked={false}                       // Toggle checked state
+ *   onChange={(e) => console.log(e.target.checked)} // Change handler
+ *   isEnabled={true}                      // Toggle enabled state
  * />
  * 
  * Radio Buttons:
  * <Button
- *   type="radio"
- *   name="gender"
- *   options={['Male', 'Female']}
- *   onChange={(value) => console.log('Selected:', value)}
- *   isEnabled={true}
+ *   type="radio"                          // Radio button type
+ *   name="gender"                         // Radio group name
+ *   options={['Male', 'Female']}          // Radio options
+ *   onChange={(value) => console.log('Selected:', value)} // Option select handler
+ *   isEnabled={true}                      // Enabled state
  * />
  * 
- * // Checkbox:
+ * Checkbox:
  * <Button
- *   type="checkbox"
- *   label="Accept Terms"
- *   checked={true}
- *   onChange={(e) => console.log(e.target.checked)}
- *   isEnabled={true}
+ *   type="checkbox"                       // Checkbox input type
+ *   label="Accept Terms"                  // Checkbox label
+ *   checked={true}                        // Checkbox checked state
+ *   onChange={(e) => console.log(e.target.checked)} // Change handler
+ *   isEnabled={true}                      // Checkbox enabled state
  * />
  */
 const Button = ({
