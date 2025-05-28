@@ -63,19 +63,25 @@ const Button = ({
       'color':fontColor,
       'backgroundColor':isFilledButton ? backgroundColor : 'transparent',
       'border':!isFilledButton && outlineColor ? `2px solid ${outlineColor}` : undefined
+    }),
+    ...(isEnabled === false && !isFilledButton && {
+      'color':fontColor,
+      'backgroundColor':'transparent',
+      'border':outlineColor ? `2px solid ${outlineColor}` : undefined,
+      'opacity':0.5,
+      'cursor':'not-allowed'
     })
   };
 
-  /**
-   * Internal handler for toggle inputs
-   * @param {Event} e - Change event
+  /** 
+   * Checkbox:
+   * <Button
+   *   type="checkbox"
+   *   label="Accept Terms"
+   *   checked={true}
+   *   onChange={(e) => console.log(e.target.checked)}
+   *   isEnabled={true}/>
    */
-  const handleToggleChange = (e) => {
-    if (isEnabled) e.checked = true;
-    else e.checked = false;
-  };
-
-  // Render a styled checkbox input when the type is 'checkbox'
   if (type === 'checkbox') {
     return (
       <label
@@ -94,7 +100,17 @@ const Button = ({
     );
   }
 
-  // Render a styled checkbox input when the type is 'radio' 
+  /** 
+   * /Render a styled checkbox input when the type is 'radio' 
+   * Radio Buttons:
+   * <Button
+   *   type="radio"
+   *   name="gender"
+   *   options={['Male', 'Female']}
+   *   onChange={(value) => console.log('Selected:', value)}
+   *   isEnabled={true} />
+   * 
+   */
   if (type === 'radio' && options.length) {
     return (
       <div
@@ -118,7 +134,18 @@ const Button = ({
     );
   }
 
-  // Render a styled checkbox input when the type is 'toggle'
+  /**
+   * Render a styled checkbox input when the type is 'toggle'
+   * 
+   * Toggle Switch:
+   * <Button
+   *   type="toggle"
+   *   label="Enable Notifications"
+   *   checked={false}
+   *   onChange={(e) => console.log(e.target.checked)}
+   *   isEnabled={true} />
+   * 
+   */
   if (type === 'toggle') {
     return (
       <label
@@ -128,7 +155,7 @@ const Button = ({
         <input
           type='checkbox'
           checked={checked}
-          onChange={handleToggleChange}
+          onChange={onChange}
           disabled={!isEnabled}
         />
         <span className='slider' />
@@ -137,7 +164,19 @@ const Button = ({
     );
   }
 
-  // Default button
+  /**
+   * 
+   * Button:
+   * <Button
+   *   type="default"
+   *   label="Submit"
+   *   onClick={() => console.log('Clicked')}
+   *   isEnabled={true}
+   *   isFilledButton={true}
+   *   fontColor="#ffffff"
+   *   backgroundColor="#007bff"
+   *   outlineColor="#007bff"/>
+   */
   return (
     <div className='button-component-main-container'>
       <button

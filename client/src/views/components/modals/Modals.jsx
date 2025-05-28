@@ -32,6 +32,28 @@ const PopupModal = ({
   // Only render when show prop is 'visible'
   if (show !== 'visible') return null;
 
+
+  /**
+ * PopupModal Usage Example:
+ * 
+ * const [showModal, setShowModal] = React.useState('hidden');
+ * 
+ * <PopupModal
+ *   show={showModal}                      // 'visible' or 'hidden'
+ *   title="Confirm Action"                // Modal title text
+ *   Body={() => <p>Are you sure you want to proceed?</p>}  // Body content as a React component
+ *   onSuccess={() => console.log('Success!')}               // Success button handler
+ *   onCancel={() => setShowModal('hidden')}                 // Cancel/close handler
+ *   successLabel="Submit"                // (optional) success button text
+ *   cancelLabel="Cancel"                 // (optional) cancel button text
+ * />
+ * 
+ * // To open modal:
+ * setShowModal('visible');
+ * 
+ * // To close modal:
+ * setShowModal('hidden');
+ */
   return (
     <div className='popup-overlay'>
       <div
@@ -64,18 +86,18 @@ const PopupModal = ({
           {/* Cancel button (outlined) */}
           <Button
             size='Small'
-            isFilledButton={false}
-            onClick={() => onCancel ?.()}
-            label={cancelLabel}
-          />
-          {/* Success button (filled) */}
-          <Button
-            size='Small'
             onClick={() => {
               onSuccess ?.();
               onCancel ?.();
             }}
             label={successLabel}
+          />
+          {/* Success button (filled) */}
+          <Button
+            size='Small'
+            isFilledButton={false}
+            onClick={() => onCancel ?.()}
+            label={cancelLabel}
           />
         </div>
       </div>
