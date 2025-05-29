@@ -2,7 +2,6 @@
 
 .tab-container {
   display: flex;
-  padding-left: 30px;
   gap: 1.5rem;
 
   .tab-item {
@@ -12,18 +11,18 @@
     background: none;
     border: none;
     border-bottom: 2px solid transparent;
-    color: $tertiaryColor;
+    color: $primaryColorOne;
     cursor: pointer;
     transition: all 0.2s ease-in-out;
 
     &:hover {
-      color: $tertiaryColor;
+      color: $primaryColorOne;
     }
 
     &.active {
-      color: $secondaryColor;
-      font-weight: $fontWeightMedium;
-      border-bottom-color: $secondaryColor;
+      color: $primaryColorOne;
+      font-weight: 500;
+      border-bottom-color: $primaryColorOne;
     }
   }
 }

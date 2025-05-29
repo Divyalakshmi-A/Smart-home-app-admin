@@ -3,8 +3,8 @@
 .dropdown-container {
   position: relative;
   width: 250px;
-  font-family: $fontFamily;
-  color: $secondaryColor;
+  font-family: $primaryFontFamily;
+  color: $primaryColorOne;
   user-select: none;
 
   .dropdown-selected {
@@ -12,8 +12,8 @@
     align-items: center;
     justify-content: space-between;
     padding: 10px 12px;
-    background-color: $primaryColor;
-    border: 1px solid $secondaryColor;
+    background-color: $primaryColorTwo;
+    border: 1px solid $primaryColorOne;
     border-radius: 3px;
     cursor: pointer;
     width: 250px;
@@ -23,8 +23,8 @@
 
     .selected-text {
       flex: 0.5;
-      font-size: $normalFontSize;
-      font-weight: $fontWeightNormal;
+      font-size: $mediumFontsize;
+      font-weight: 400;
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
@@ -36,7 +36,7 @@
       height: 0;
       border-left: 6px solid transparent;
       border-right: 6px solid transparent;
-      border-top: 6px solid $secondaryColor;
+      border-top: 6px solid $primaryColorOne;
       transition: transform 0.2s ease;
 
       &.open {
@@ -50,12 +50,12 @@
     top: 100%;
     left: 0;
     right: 0;
-    background: $primaryColor;
-    border: 1px solid $secondaryColor;
+    background: $primaryColorTwo;
+    border: 1px solid $primaryColorOne;
     border-radius: 3px;
     margin-top: 4px;
     z-index: 1000;
-    color: $secondaryColor;
+    color: $primaryColorOne;
     box-sizing: border-box;
   }
 
@@ -63,22 +63,22 @@
     width: 100%;
     padding: 6px 10px;
     border: none;
-    border-bottom: 1px solid $secondaryColor;
-    color: $secondaryColor;
-    font-size: $normalFontSize;
+    border-bottom: 1px solid $primaryColorOne;
+    color: $primaryColorOne;
+    font-size: $mediumFontsize;
     box-sizing: border-box;
     margin: 0;
     border-radius: 3px;
 
     &:focus {
       outline: none;
-      background:$quaternaryColor;
+      background:$secondaryColorTwo;
     }
 
     &::placeholder {
-      color: $secondaryColor;
+      color: $primaryColorOne;
       font-size: $smallFontSize;
-      font-weight: $fontWeightNormal;
+      font-weight: 400;
     }
   }
 
@@ -90,7 +90,7 @@
 
   .dropdown-item {
     padding: 6px 12px;
-    font-size: $normalFontSize;
+    font-size: $mediumFontsize;
     cursor: pointer;
     white-space: normal;
     overflow: visible;
@@ -99,20 +99,20 @@
     transition: background-color 0.2s ease, color 0.2s ease;
 
     &:hover {
-      background-color: $tertiaryColor;
-      color: $secondaryColor;
+      background-color: $secondaryColorOne;
+      color: $primaryColorOne;
     }
 
     &.selected {
-      background-color: $secondaryColor;
-      color: $primaryColor;
-      font-weight: $fontWeightBold;
+      background-color: $primaryColorOne;
+      color: $primaryColorTwo;
+      font-weight: 700;
     }
   }
 
   .no-options {
     padding: 8px 12px;
-    color: $quaternaryColor;
+    color: $secondaryColorTwo;
     cursor: default;
   }
 }

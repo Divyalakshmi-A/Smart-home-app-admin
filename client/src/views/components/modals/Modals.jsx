@@ -18,6 +18,25 @@ import './Modal.scss';
  * @param {string} [props.cancelLabel='Cancel']  - Label text for the cancel button.
  *
  * @returns {JSX.Element|null} The modal JSX or null if hidden.
+ * 
+ * @example
+ * const [showModal, setShowModal] = React.useState('hidden');
+ * 
+ * <PopupModal
+ *   show={showModal}                      // 'visible' or 'hidden'
+ *   title="Confirm Action"                // Modal title text
+ *   Body={() => <p>Are you sure you want to proceed?</p>}  // Body content as a React component
+ *   onSuccess={() => console.log('Success!')}               // Success button handler
+ *   onCancel={() => setShowModal('hidden')}                 // Cancel/close handler
+ *   successLabel="Submit"                // (optional) success button text
+ *   cancelLabel="Cancel"                 // (optional) cancel button text
+ * />
+ * 
+ * // To open modal:
+ * setShowModal('visible');
+ * 
+ * // To close modal:
+ * setShowModal('hidden');
  */
 const PopupModal = ({
   show,
@@ -64,18 +83,18 @@ const PopupModal = ({
           {/* Cancel button (outlined) */}
           <Button
             size='Small'
-            isFilledButton={false}
-            onClick={() => onCancel ?.()}
-            label={cancelLabel}
-          />
-          {/* Success button (filled) */}
-          <Button
-            size='Small'
             onClick={() => {
               onSuccess ?.();
               onCancel ?.();
             }}
             label={successLabel}
+          />
+          {/* Success button (filled) */}
+          <Button
+            size='Small'
+            isFilledButton={false}
+            onClick={() => onCancel ?.()}
+            label={cancelLabel}
           />
         </div>
       </div>

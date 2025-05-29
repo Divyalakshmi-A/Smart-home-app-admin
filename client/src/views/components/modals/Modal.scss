@@ -1,16 +1,8 @@
 @use '@/views/components/Theme/variables' as *;
+@import '../Theme/theme.scss';
 
 .popup-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
+  @include overlay;
 }
 
 .popup-modal {
@@ -37,12 +29,12 @@
 .popup-header h3 {
   margin: 0;
   color: #333;
-  font-size: $largeFontSize;
+  font-size: $mediumFontsize;
 }
 
 .popup-body {
   text-align: center;
-  font-size: $semimediumFontSize;
+  font-size: $secondaryFontsize;
   color: #555;
   margin: 8px 0;
   word-wrap: break-word;
@@ -76,7 +68,7 @@
   border: none;
   cursor: pointer;
   padding: 4px;
-  font-size: 1.75rem;
+  font-size: $largeFontSize;
   color: rgb(65, 64, 64);
 }
 
@@ -99,7 +91,7 @@
   }
 
   .popup-body {
-    font-size: $normalFontSize;
+    font-size: $secondaryFontsize;
   }
 
   .popup-buttons {
@@ -115,7 +107,7 @@
   .popup-close-icon {
     top: 6px;
     right: 10px;
-    font-size: $extraLargeFontSize;
+    font-size: $largeFontSize;
   }
 }
 
@@ -127,7 +119,7 @@
   }
 
   .popup-body {
-    font-size: $normalFontSize;
+    font-size: $secondaryFontsize;
   }
 
   .popup-buttons {
@@ -143,6 +135,6 @@
   .popup-close-icon {
     top: 5px;
     right: 8px;
-    font-size: $extraLargeFontSize;
+    font-size: $primaryFontSize;
   }
 }

@@ -1,9 +1,32 @@
 @use '@/views/components/Theme/variables' as *;
 
+@mixin page-heading {
+	margin: 0;
+	font-family: $primaryFontFamily;
+	font-weight: 500;
+	letter-spacing: 1px;
+}
+
+@mixin page-subcontainer{
+ background-color: $primaryColorTwo;
+ padding: 15px;
+ margin: 15px;
+ width: 100%;
+}
+
 @mixin container {
-  background-color: $primaryColor;
+  background-color: $primaryColorTwo;
   padding: 1.5rem;
-  border: 1px solid $tertiaryColor;
+  border: 1px solid $primaryColorOne;
+  box-shadow: $shadowColor;
+  border-radius: $container-radius;
+}
+
+@mixin card-container{
+  background-color: $primaryColorTwo;
+  padding: 1.5rem;
+  border: 1px solid $primaryColorOne;
+  border-radius: $card-radius;
   box-shadow: $shadowColor;
 }
 
@@ -17,8 +40,7 @@
   justify-content: center;
   align-items: center;
   overflow-x: auto;
-  background-color: $primaryColor;
-  border-radius: 10px;
+  border-radius: $container-radius;
 }
 
 /**
@@ -31,56 +53,64 @@
   border-collapse: separate;
   border-spacing: 0 ;
   text-align: left;
+  font-size: $smallFontSize;
+  box-shadow: $shadowColor;
                                                           
   thead {
-    background-color: $secondaryColor;
+    background-color: $secondaryColorThree;
 
     th {
       padding: 20px 16px;
-      font-weight: $fontWeightBold;
-      color: $primaryColor;
-      background-color: $secondaryColor;
-
+      font-weight: 700;
+      color: $primaryColorTwo;
 
       &:first-child {
-        border-top-left-radius: $border-top-left-radius;
-        border-bottom-left-radius: $border-bottom-left-radius;
+        border-top-left-radius: $container-radius;
       }
 
       &:last-child {
-        border-top-right-radius: $border-top-right-radius;
-        border-bottom-right-radius: $border-bottom-right-radius;
+        border-top-right-radius: $container-radius;
         text-align: right;
         padding-right: 24px;
       }
     }
   }
  tbody tr {
-    border-top: 1px solid $primaryColor;
+    border-top: 1px solid $primaryColorTwo;
 
     &:nth-child(even) {
-      background-color: $primaryColor;
+      background-color: $primaryColorTwo;
     }
 
     &:nth-child(odd) {
-      background-color: $tertiaryColor;
+      background-color: $backgroundColor;
     }
 
     td {
       padding: 16px;
-      color: $secondaryColor;
-
-      &:first-child {
-        border-top-left-radius: $border-bottom-left-radius;
-        border-bottom-left-radius: $border-bottom-left-radius;
-      }
+      color: $primaryColorOne;
 
       &:last-child {
-        border-top-right-radius: $border-top-right-radius;
-        border-bottom-right-radius: $border-bottom-right-radius;
         padding-right: 24px;
         text-align: right;
       }
     }
   }
+}
+
+/**
+ * Popup Overlay
+ * Used to style popup overlay
+ */
+@mixin overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
 }
