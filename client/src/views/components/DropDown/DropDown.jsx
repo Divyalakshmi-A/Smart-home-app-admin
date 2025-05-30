@@ -12,10 +12,29 @@ import './Dropdown.scss';
  * @param {string | number} props.value - Currently selected value
  * @param {function} props.onChange - Callback triggered on value change
  * @param {string} [props.placeholder='Select...'] - Placeholder when no value is selected
- *
+ * @param {bool} [props.enableSearch=false] - Enabled search set default as false
+ * @param {string} [props.width='250px'] - Width of the drop down box default as 250px
+ * 
  * @returns {JSX.Element} Rendered dropdown component
+ * 
+ * @example
+ * import Dropdown from '../../Dropdown';
+ * 
+ * const sampleTest = () => 
+ * {
+ * const [status, setStatus] = useState ('');
+ * 
+ * return (
+ *  <Dropdown
+ *   options={[ {'value':'Pending', 'label':'Pending'}]}      // Options for the drop down
+ *    value={status}                                          // Currently selected value
+ *    onChange={(e) => console.log(e.target.setStatus)}       // Change handler
+ *    placeholder='Select status'                             // Placeholder for the drop down
+ *    width='200px'/>                                         // Width of the drop down
+ * )                                  
+ * }
  */
-const Dropdown = ({options, value, onChange, placeholder = 'Select...'}) => {
+const Dropdown = ({options, value, onChange, placeholder = 'Select...', enableSearch = false, width = '250px'}) => {
   // Track dropdown open state
   const [isOpen, setIsOpen] = useState (false);
 
@@ -71,7 +90,11 @@ const Dropdown = ({options, value, onChange, placeholder = 'Select...'}) => {
   };
 
   return (
-    <div className='dropdown-container' ref={dropdownRef}>
+    <div
+      className='dropdown-container'
+      ref={dropdownRef}
+      style={{width}}
+    >
       <div
         className='dropdown-selected'
         onClick={() => setIsOpen (!isOpen)}
@@ -79,31 +102,37 @@ const Dropdown = ({options, value, onChange, placeholder = 'Select...'}) => {
         onKeyDown={e => e.key === 'Enter' && setIsOpen (!isOpen)}
       >
         <div className='selected-text'>
-          {selectedOption ? selectedOption.label : placeholder}
+          {selectedOption?.label || placeholder}
         </div>
         <span className={`arrow ${isOpen ? 'open' : ''}`} />
       </div>
 
       {isOpen && (
         <div className='dropdown-menu'>
-          <input
-            type='text'
-            className='dropdown-search'
-            placeholder='Search...'
-            value={search}
-            onChange={e => setSearch (e.target.value)}
-            autoFocus
-          />
-          <ul className='dropdown-list'>
+          {enableSearch && (
+            <input
+              type='text'
+              className='dropdown-search'
+              placeholder='Search...'
+              value={search}
+              onChange={e => setSearch (e.target.value)}
+              autoFocus
+            />
+          )}
+          <ul className='dropdown-list' style={{'maxWidth':width}}>
             {filteredOptions.length > 0 ? (
-              filteredOptions.map (opt => (
-                <li
-                  key={opt.value}
-                  className={`dropdown-item ${opt.value === value ? 'selected' : ''}`}
-                  onClick={() => handleSelect (opt.value)}
-                >
-                  {opt.label}
-                </li>
+              filteredOptions.map ((opt, index) => (
+                <React.Fragment key={opt.value}>
+                  <li
+                    className={`dropdown-item ${opt.value === value ? 'selected' : ''}`}
+                    onClick={() => handleSelect (opt.value)}
+                  >
+                    {opt.label}
+                  </li>
+                  {index !== filteredOptions.length - 1 && (
+                    <div className='dropdown-separator' />
+                  )}
+                </React.Fragment>
               ))
             ) : (
               <li className='dropdown-item no-options'>No options found</li>
@@ -124,7 +153,9 @@ Dropdown.propTypes = {
   ).isRequired,
   'value':PropTypes.oneOfType ([PropTypes.string, PropTypes.number]),
   'onChange':PropTypes.func.isRequired,
-  'placeholder':PropTypes.string
+  'placeholder':PropTypes.string,
+  'enableSearch':PropTypes.bool,
+  'width':PropTypes.string
 };
 
 export default Dropdown;
