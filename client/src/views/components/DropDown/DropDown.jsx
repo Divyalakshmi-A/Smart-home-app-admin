@@ -15,7 +15,7 @@ import './Dropdown.scss';
  *
  * @returns {JSX.Element} Rendered dropdown component
  */
-const Dropdown = ({options, value, onChange, placeholder = 'Select...', enableSearch = false, width = '250px', height = '200px'}) => {
+const Dropdown = ({options, value, onChange, placeholder = 'Select...', enableSearch = false, width = '250px'}) => {
   // Track dropdown open state
   const [isOpen, setIsOpen] = useState (false);
 
@@ -100,7 +100,7 @@ const Dropdown = ({options, value, onChange, placeholder = 'Select...', enableSe
               autoFocus
             />
           )}
-          <ul className='dropdown-list' style={{'maxHeight':height}}>
+          <ul className='dropdown-list' style={{'maxWidth':width}}>
             {filteredOptions.length > 0 ? (
               filteredOptions.map ((opt, index) => (
                 <React.Fragment key={opt.value}>
@@ -136,8 +136,7 @@ Dropdown.propTypes = {
   'onChange':PropTypes.func.isRequired,
   'placeholder':PropTypes.string,
   'enableSearch':PropTypes.bool,
-  'width':PropTypes.string,
-  'height':PropTypes.string
+  'width':PropTypes.string
 };
 
 export default Dropdown;
