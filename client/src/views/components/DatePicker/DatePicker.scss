@@ -34,13 +34,13 @@
       border: none;
       outline: none;
       width: 100%;
-      font-size: $mediumFontsize;
+      font-size: $secondaryFontsize;
       color: $primaryColorOne;
       background: transparent;
 
       &::placeholder {
         color: $primaryColorOne;
-        font-size: $smallFontSize;
+        font-size:  $secondaryFontsize;
         font-weight: 400;
       }
     }
@@ -56,7 +56,7 @@
     &__arrow-button {
       background: none;
       border: none;
-      font-size: $mediumFontSize;
+      font-size: $mediumFontsize;
       cursor: pointer;
       color: $primaryColorTwo;
 
@@ -91,7 +91,7 @@
         border-top-right-radius: $card-radius;
         text-align: center;
         font-weight: 700;
-        font-size: $mediumFontsize;
+        font-size:  $secondaryFontsize;
         cursor: pointer;
       }
 
@@ -102,7 +102,7 @@
         text-align: center;
         gap: 6px;
         font-size: $smallFontSize;
-        color: $primaryColorOne;
+        color: $secondaryColorTwo;
         padding: 10px 12px;
       }
 
@@ -148,7 +148,7 @@
         &__year-selection-arrow-btn {
           background: none;
           border: none;
-          font-size: $mediumFontSize;
+          font-size: $secondaryFontsize;
           color: $primaryColorOne;
           cursor: pointer;
 
@@ -196,7 +196,7 @@
         display: grid;
         grid-template-columns: repeat(6, 1fr);
         gap: 6px;
-        font-size: $smallFontSize;
+        font-size:$smallFontSize;
 
         .month-cell {
           padding: 6px;

@@ -15,7 +15,7 @@ import './Dropdown.scss';
  *
  * @returns {JSX.Element} Rendered dropdown component
  */
-const Dropdown = ({options, value, onChange, placeholder = 'Select...'}) => {
+const Dropdown = ({options, value, onChange, placeholder = 'Select...', enableSearch = false, width = '250px', height = '200px'}) => {
   // Track dropdown open state
   const [isOpen, setIsOpen] = useState (false);
 
@@ -71,7 +71,11 @@ const Dropdown = ({options, value, onChange, placeholder = 'Select...'}) => {
   };
 
   return (
-    <div className='dropdown-container' ref={dropdownRef}>
+    <div
+      className='dropdown-container'
+      ref={dropdownRef}
+      style={{width}}
+    >
       <div
         className='dropdown-selected'
         onClick={() => setIsOpen (!isOpen)}
@@ -79,31 +83,37 @@ const Dropdown = ({options, value, onChange, placeholder = 'Select...'}) => {
         onKeyDown={e => e.key === 'Enter' && setIsOpen (!isOpen)}
       >
         <div className='selected-text'>
-          {selectedOption ? selectedOption.label : placeholder}
+          {selectedOption?.label || placeholder}
         </div>
         <span className={`arrow ${isOpen ? 'open' : ''}`} />
       </div>
 
       {isOpen && (
         <div className='dropdown-menu'>
-          <input
-            type='text'
-            className='dropdown-search'
-            placeholder='Search...'
-            value={search}
-            onChange={e => setSearch (e.target.value)}
-            autoFocus
-          />
-          <ul className='dropdown-list'>
+          {enableSearch && (
+            <input
+              type='text'
+              className='dropdown-search'
+              placeholder='Search...'
+              value={search}
+              onChange={e => setSearch (e.target.value)}
+              autoFocus
+            />
+          )}
+          <ul className='dropdown-list' style={{'maxHeight':height}}>
             {filteredOptions.length > 0 ? (
-              filteredOptions.map (opt => (
-                <li
-                  key={opt.value}
-                  className={`dropdown-item ${opt.value === value ? 'selected' : ''}`}
-                  onClick={() => handleSelect (opt.value)}
-                >
-                  {opt.label}
-                </li>
+              filteredOptions.map ((opt, index) => (
+                <React.Fragment key={opt.value}>
+                  <li
+                    className={`dropdown-item ${opt.value === value ? 'selected' : ''}`}
+                    onClick={() => handleSelect (opt.value)}
+                  >
+                    {opt.label}
+                  </li>
+                  {index !== filteredOptions.length - 1 && (
+                    <div className='dropdown-separator' />
+                  )}
+                </React.Fragment>
               ))
             ) : (
               <li className='dropdown-item no-options'>No options found</li>
@@ -124,7 +134,10 @@ Dropdown.propTypes = {
   ).isRequired,
   'value':PropTypes.oneOfType ([PropTypes.string, PropTypes.number]),
   'onChange':PropTypes.func.isRequired,
-  'placeholder':PropTypes.string
+  'placeholder':PropTypes.string,
+  'enableSearch':PropTypes.bool,
+  'width':PropTypes.string,
+  'height':PropTypes.string
 };
 
 export default Dropdown;
