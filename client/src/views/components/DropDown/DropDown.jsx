@@ -102,7 +102,7 @@ const Dropdown = ({options, value, onChange, placeholder = 'Select...', enableSe
         onKeyDown={e => e.key === 'Enter' && setIsOpen (!isOpen)}
       >
         <div className='selected-text'>
-          {selectedOption?.label || placeholder}
+          {selectedOption ? selectedOption.label : placeholder}
         </div>
         <span className={`arrow ${isOpen ? 'open' : ''}`} />
       </div>
