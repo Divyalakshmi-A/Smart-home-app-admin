@@ -12,8 +12,27 @@ import './Dropdown.scss';
  * @param {string | number} props.value - Currently selected value
  * @param {function} props.onChange - Callback triggered on value change
  * @param {string} [props.placeholder='Select...'] - Placeholder when no value is selected
- *
+ * @param {bool} [props.enableSearch=false] - Enabled search set default as false
+ * @param {string} [props.width='250px'] - Width of the drop down box default as 250px
+ * 
  * @returns {JSX.Element} Rendered dropdown component
+ * 
+ * @example
+ * import Dropdown from '../../Dropdown';
+ * 
+ * const sampleTest = () => 
+ * {
+ * const [status, setStatus] = useState ('');
+ * 
+ * return (
+ *  <Dropdown
+ *   options={[ {'value':'Pending', 'label':'Pending'}]}      // Options for the drop down
+ *    value={status}                                          // Currently selected value
+ *    onChange={(e) => console.log(e.target.setStatus)}       // Change handler
+ *    placeholder='Select status'                             // Placeholder for the drop down
+ *    width='200px'/>                                         // Width of the drop down
+ * )                                  
+ * }
  */
 const Dropdown = ({options, value, onChange, placeholder = 'Select...', enableSearch = false, width = '250px'}) => {
   // Track dropdown open state
